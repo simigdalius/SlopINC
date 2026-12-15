@@ -1,0 +1,305 @@
+[gd_scene format=3 uid="uid://c7051wfdsoiy1"]
+
+[ext_resource type="Script" uid="uid://ba6qx6mva8cb5" path="res://desktop/desktop.gd" id="1_cy7pi"]
+[ext_resource type="Texture2D" uid="uid://enmghf7p15vu" path="res://assets/2026-12-15-130553-Drawing 46.png" id="1_tt0ff"]
+[ext_resource type="Texture2D" uid="uid://c7ognf7tt03jb" path="res://icon.svg" id="3_s4040"]
+[ext_resource type="Texture2D" uid="uid://cb1wihpir8xdy" path="res://assets/2026-12-15-160331-Drawing 46 (3).png" id="5_mjk5u"]
+[ext_resource type="Texture2D" uid="uid://1gf1vaj5xdfy" path="res://assets/2026-12-15-161133-Drawing 46 (3).png" id="5_tm5g1"]
+[ext_resource type="Texture2D" uid="uid://cv1pwm4c8qqfj" path="res://assets/2026-12-15-160252-Drawing 46 (3).png" id="6_wf8x4"]
+[ext_resource type="Texture2D" uid="uid://p16xcw2jy3y8" path="res://assets/2026-12-15-160530-Drawing 46 (3).png" id="7_wf8x4"]
+[ext_resource type="Texture2D" uid="uid://cpmlfam4lsdx" path="res://assets/2026-12-15-160131-Drawing 46 (3).png" id="8_tm5g1"]
+[ext_resource type="Texture2D" uid="uid://bjjsbf4boivyl" path="res://assets/2026-12-15-160721-Drawing 46 (3).png" id="9_w27xg"]
+[ext_resource type="Texture2D" uid="uid://dbo4bk2ax8wh3" path="res://assets/2026-12-15-160856-Drawing 46 (3).png" id="10_cxhhk"]
+[ext_resource type="Texture2D" uid="uid://dqt75ivuuceog" path="res://assets/2026-12-15-160414-Drawing 46 (3).png" id="11_hkmor"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_82jbt"]
+texture = ExtResource("1_tt0ff")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ohm5"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy7pi"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_uujb8"]
+bg_color = Color(1, 1, 1, 0.12156863)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tt0ff"]
+texture = ExtResource("3_s4040")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
+texture = ExtResource("5_mjk5u")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wf8x4"]
+texture = ExtResource("5_mjk5u")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycj00"]
+texture = ExtResource("5_mjk5u")
+modulate_color = Color(1, 0.59607846, 0.99215686, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_35h2d"]
+texture = ExtResource("5_tm5g1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_d8wpc"]
+texture = ExtResource("6_wf8x4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7rtko"]
+texture = ExtResource("6_wf8x4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w68se"]
+texture = ExtResource("6_wf8x4")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tm5g1"]
+texture = ExtResource("7_wf8x4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w27xg"]
+texture = ExtResource("7_wf8x4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cxhhk"]
+texture = ExtResource("7_wf8x4")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hkmor"]
+texture = ExtResource("8_tm5g1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_yd5xb"]
+texture = ExtResource("8_tm5g1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s7bou"]
+texture = ExtResource("8_tm5g1")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jxxix"]
+texture = ExtResource("9_w27xg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_anydr"]
+texture = ExtResource("9_w27xg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p37mp"]
+texture = ExtResource("9_w27xg")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_agnlu"]
+texture = ExtResource("11_hkmor")
+modulate_color = Color(0.70352155, 0.14534712, 0.18771708, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_hqyu8"]
+texture = ExtResource("11_hkmor")
+modulate_color = Color(0.7019608, 0.14509805, 0.1882353, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_fcinx"]
+texture = ExtResource("11_hkmor")
+modulate_color = Color(0.9128766, 0.51252234, 0.34707442, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gndtd"]
+texture = ExtResource("10_cxhhk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jj2e7"]
+texture = ExtResource("10_cxhhk")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_bwdm6"]
+texture = ExtResource("10_cxhhk")
+modulate_color = Color(1, 0.59607846, 0.99215686, 1)
+
+[node name="Control" type="Control" unique_id=591574600]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_cy7pi")
+
+[node name="Panel" type="Panel" parent="." unique_id=1797831978]
+layout_mode = 0
+offset_right = 1152.0
+offset_bottom = 648.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_82jbt")
+
+[node name="windowsButton" type="Button" parent="." unique_id=848073114]
+layout_mode = 0
+offset_top = 587.0
+offset_right = 75.0
+offset_bottom = 648.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_3ohm5")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cy7pi")
+theme_override_styles/hover = SubResource("StyleBoxFlat_uujb8")
+
+[node name="Button" type="Button" parent="." unique_id=620756779]
+layout_mode = 0
+offset_left = 200.0
+offset_top = 314.0
+offset_right = 316.0
+offset_bottom = 415.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_tt0ff")
+
+[node name="Label" type="Label" parent="Button" unique_id=128126204]
+layout_mode = 0
+offset_left = 3.0
+offset_top = 108.0
+offset_right = 118.0
+offset_bottom = 138.0
+text = "minigame1"
+horizontal_alignment = 1
+
+[node name="TaskbarButton" type="Button" parent="." unique_id=24749286]
+layout_mode = 0
+offset_left = 83.0
+offset_top = 595.0
+offset_right = 147.0
+offset_bottom = 647.0
+
+[node name="mail" type="Button" parent="." unique_id=1600173918]
+layout_mode = 0
+offset_left = 192.0
+offset_top = 152.0
+offset_right = 320.0
+offset_bottom = 280.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_eomm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_wf8x4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ycj00")
+
+[node name="Label" type="Label" parent="mail" unique_id=1408903973]
+layout_mode = 0
+offset_top = 112.0
+offset_right = 128.0
+offset_bottom = 136.0
+theme_override_font_sizes/font_size = 20
+text = "Mail"
+horizontal_alignment = 1
+
+[node name="messageAlarm" type="Panel" parent="mail" unique_id=1884040865]
+layout_mode = 0
+offset_left = 96.0
+offset_right = 144.0
+offset_bottom = 62.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_35h2d")
+
+[node name="Button3" type="Button" parent="." unique_id=1232349823]
+layout_mode = 0
+offset_left = 24.0
+offset_top = 152.0
+offset_right = 152.0
+offset_bottom = 280.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_d8wpc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_7rtko")
+theme_override_styles/hover = SubResource("StyleBoxTexture_w68se")
+
+[node name="Label" type="Label" parent="Button3" unique_id=260883442]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 119.0
+offset_right = 120.0
+offset_bottom = 147.0
+theme_override_font_sizes/font_size = 20
+text = "Pisces AI"
+horizontal_alignment = 1
+
+[node name="Button4" type="Button" parent="." unique_id=73818582]
+layout_mode = 0
+offset_left = 24.0
+offset_right = 152.0
+offset_bottom = 128.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_tm5g1")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_w27xg")
+theme_override_styles/hover = SubResource("StyleBoxTexture_cxhhk")
+
+[node name="Label" type="Label" parent="Button4" unique_id=2022313138]
+layout_mode = 0
+offset_top = 120.0
+offset_right = 128.0
+offset_bottom = 152.0
+theme_override_font_sizes/font_size = 20
+text = "Terminal"
+horizontal_alignment = 1
+
+[node name="Button5" type="Button" parent="." unique_id=1372584463]
+layout_mode = 1
+anchors_preset = -1
+anchor_right = 0.022000002
+anchor_bottom = 0.055000003
+offset_left = 24.0
+offset_top = 297.0
+offset_right = 126.656
+offset_bottom = 389.36
+theme_override_styles/normal = SubResource("StyleBoxTexture_hkmor")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_yd5xb")
+theme_override_styles/hover = SubResource("StyleBoxTexture_s7bou")
+
+[node name="Label" type="Label" parent="Button5" unique_id=332766200]
+layout_mode = 0
+offset_top = 120.0
+offset_right = 128.0
+offset_bottom = 143.0
+theme_override_font_sizes/font_size = 20
+text = "Settings"
+horizontal_alignment = 1
+
+[node name="Button6" type="Button" parent="." unique_id=162942503]
+layout_mode = 0
+offset_left = 192.0
+offset_right = 320.0
+offset_bottom = 128.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_jxxix")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_anydr")
+theme_override_styles/hover = SubResource("StyleBoxTexture_p37mp")
+
+[node name="Label" type="Label" parent="Button6" unique_id=28012109]
+layout_mode = 0
+offset_top = 120.0
+offset_right = 128.0
+offset_bottom = 148.0
+theme_override_font_sizes/font_size = 20
+text = "Information"
+horizontal_alignment = 1
+
+[node name="TaskbarButton2" type="Button" parent="." unique_id=1342826544]
+layout_mode = 0
+offset_left = 152.0
+offset_top = 595.0
+offset_right = 220.0
+offset_bottom = 648.0
+
+[node name="ContractDesktopButton" type="Button" parent="." unique_id=1543915373]
+layout_mode = 0
+offset_left = 376.0
+offset_top = 16.0
+offset_right = 512.0
+offset_bottom = 144.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_agnlu")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_hqyu8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_fcinx")
+
+[node name="Label" type="Label" parent="ContractDesktopButton" unique_id=438156436]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 128.0
+offset_right = 136.0
+offset_bottom = 156.0
+theme_override_font_sizes/font_size = 20
+text = "Contract.pdf"
+horizontal_alignment = 1
+
+[node name="ZipDesktopButton" type="Button" parent="." unique_id=1160298905]
+layout_mode = 0
+offset_left = 368.0
+offset_right = 496.0
+offset_bottom = 128.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_gndtd")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_jj2e7")
+theme_override_styles/hover = SubResource("StyleBoxTexture_bwdm6")
+
+[node name="Label" type="Label" parent="ZipDesktopButton" unique_id=844695111]
+layout_mode = 0
+offset_left = 8.0
+offset_top = 136.0
+offset_right = 136.0
+offset_bottom = 164.0
+theme_override_font_sizes/font_size = 20
+text = "Tasks.zip"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="mail" to="." method="_on_mail_pressed"]
+[connection signal="pressed" from="Button6" to="." method="_on_button_6_pressed"]
+[connection signal="pressed" from="ContractDesktopButton" to="." method="_on_contract_desktop_button_pressed"]
+[connection signal="pressed" from="ZipDesktopButton" to="." method="_on_zip_desktop_button_pressed"]

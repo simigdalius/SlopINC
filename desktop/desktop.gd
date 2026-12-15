@@ -1,0 +1,221 @@
+extends Control
+
+# --- ΠΟΡΟΙ ΣΚΗΝΩΝ ---
+const WINDOW_1_SCENE = preload("res://minigame1/minigame1.tscn")
+const WINDOW_2_SCENE = preload("res://desktop/Information.tscn")
+const WINDOW_3_SCENE = preload("res://desktop/mail.tscn")
+const CONTRACT_WINDOW_SCENE = preload("res://desktop/contract.tscn")
+const TASKS_WINDOW_SCENE = preload("res://desktop/TasksZip.tscn")
+const TEXT_GENERATOR_SCENE = preload("res://desktop/helpTextgenerator.tscn")
+
+# --- ΕΝΕΡΓΑ ΠΑΡΑΘΥΡΑ ---
+var active_window_1 = null
+var active_window_2 = null
+var active_window_3 = null
+var active_text_window = null
+var active_tasks_window = null
+var active_contract_window = null
+
+var is_zip_extracted: bool = false
+var zip_context_menu: PopupMenu
+
+# --- NODES ΤΟΥ DESKTOP ---
+@onready var zip_desktop_btn = $ZipDesktopButton
+@onready var contract_desktop_btn = $ContractDesktopButton
+@onready var taskbar_btn_1: Button = $TaskbarButton
+@onready var taskbar_btn_2: Button = $TaskbarButton2
+@onready var mail_alarm = $mail/messageAlarm
+
+func _ready() -> void:
+	taskbar_btn_1.hide()
+	taskbar_btn_2.hide()
+	
+	zip_desktop_btn.hide()
+	contract_desktop_btn.hide()
+	
+	zip_context_menu = PopupMenu.new()
+	zip_context_menu.add_item("Extract Here", 0)
+	zip_context_menu.id_pressed.connect(_on_zip_context_menu_selected)
+	add_child(zip_context_menu)
+	
+	zip_desktop_btn.gui_input.connect(_on_zip_button_gui_input)
+	
+	GameManager.attachment_downloaded.connect(_on_attachment_downloaded)
+	GameManager.new_mail_arrived.connect(_on_mail_notification_updated)
+	_on_mail_notification_updated(GameManager.get_unread_count())
+
+# ==========================================
+# ΕΦΑΡΜΟΓΗ 1 (Minigame 1)
+# ==========================================
+func _on_button_pressed() -> void:
+	active_window_1 = open_or_restore(WINDOW_1_SCENE, active_window_1, taskbar_btn_1)
+
+func _on_taskbar_btn_1_pressed() -> void:
+	toggle_from_taskbar(active_window_1)
+
+# ==========================================
+# ΕΦΑΡΜΟΓΗ 2 (Φάκελος Information - Button 6)
+# ==========================================
+func _on_button_6_pressed() -> void:
+	var was_closed = not is_instance_valid(active_window_2)
+	active_window_2 = open_or_restore(WINDOW_2_SCENE, active_window_2, taskbar_btn_2)
+	
+	if was_closed:
+		active_window_2.open_txt_requested.connect(open_text_file)
+
+func _on_taskbar_btn_2_pressed() -> void:
+	toggle_from_taskbar(active_window_2)
+
+# ==========================================
+# ΕΦΑΡΜΟΓΗ 3 (Pop-up κειμένου - HelpTextGenerator)
+# ==========================================
+func open_text_file(file_title: String, file_text: String) -> void:
+	active_text_window = open_or_restore(TEXT_GENERATOR_SCENE, active_text_window, null)
+	active_text_window.set_content(file_title, file_text)
+
+# ==========================================
+# ΕΦΑΡΜΟΓΗ 4 (Mail App)
+# ==========================================
+func _on_mail_pressed() -> void:
+	active_window_3 = open_or_restore(WINDOW_3_SCENE, active_window_3, null)
+
+func _on_mail_notification_updated(unread_count: int) -> void:
+	if unread_count > 0:
+		mail_alarm.show()
+	else:
+		mail_alarm.hide()
+
+func _on_attachment_downloaded(file_type: String) -> void:
+	if file_type == "zip":
+		is_zip_extracted = false
+		zip_desktop_btn.text = ""
+		# ΒΑΛΕ ΤΟ ΔΙΚΟ ΣΟΥ PATH ΓΙΑ ΤΟ .ZIP ΕΔΩ:
+		set_button_background_image(zip_desktop_btn, "res://assets/2026-12-15-160856-Drawing 46 (3).png")
+		zip_desktop_btn.show()
+	elif file_type == "contract":
+		contract_desktop_btn.show()
+
+# ==========================================
+# ΚΟΙΝΕΣ ΣΥΝΑΡΤΗΣΕΙΣ ΔΙΑΧΕΙΡΙΣΗΣ ΠΑΡΑΘΥΡΩΝ
+# ==========================================
+func open_or_restore(scene: PackedScene, current_win, task_btn = null) -> Node2D:
+	if not is_instance_valid(current_win):
+		var new_win = scene.instantiate()
+		add_child(new_win)
+		
+		if is_instance_valid(task_btn):
+			new_win.window_minimized.connect(func(_w): task_btn.show())
+			new_win.tree_exited.connect(func(): task_btn.hide())
+			task_btn.show()
+			
+		return new_win
+	else:
+		current_win.restore_window()
+		move_child(current_win, -1)
+		return current_win
+
+func toggle_from_taskbar(current_win) -> void:
+	if is_instance_valid(current_win):
+		if current_win.visible:
+			current_win._on_hide_window_pressed()
+		else:
+			current_win.restore_window()
+			move_child(current_win, -1)
+
+# ==========================================
+# ΑΡΙΣΤΕΡΟ & ΔΕΞΙ ΚΛΙΚ ΣΤΟ ZIP
+# ==========================================
+func _on_zip_button_gui_input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.pressed:
+		if event.button_index == MOUSE_BUTTON_LEFT:
+			if not is_zip_extracted:
+				show_extract_warning()
+			else:
+				active_tasks_window = open_or_restore(TASKS_WINDOW_SCENE, active_tasks_window, null)
+				
+		elif event.button_index == MOUSE_BUTTON_RIGHT:
+			if not is_zip_extracted:
+				zip_context_menu.position = Vector2i(get_global_mouse_position())
+				zip_context_menu.popup()
+
+func set_button_background_image(btn: Control, image_path: String) -> void:
+	var tex = load(image_path)
+	if btn is TextureButton:
+		btn.texture_normal = tex
+		btn.ignore_texture_size = true
+		btn.stretch_mode = TextureButton.STRETCH_SCALE
+	elif btn is Button:
+		btn.icon = null
+		var style = StyleBoxTexture.new()
+		style.texture = tex
+		btn.add_theme_stylebox_override("normal", style)
+		btn.add_theme_stylebox_override("hover", style)
+		btn.add_theme_stylebox_override("pressed", style)
+		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+
+func _on_zip_context_menu_selected(id: int) -> void:
+	if id == 0:
+		is_zip_extracted = true
+		set_button_background_image(zip_desktop_btn, "res://assets/2026-12-15-160721-Drawing 46 (3).png")
+
+func show_extract_warning() -> void:
+	var dialog = AcceptDialog.new()
+	dialog.title = "Archive Error"
+	dialog.dialog_text = "You must extract the archive first! (Right-click -> Extract Here)"
+	
+	# 1. Φόντο παραθύρου (#524DA9) & Crisp γωνίες (0px)
+	var panel_style = StyleBoxFlat.new()
+	panel_style.bg_color = Color("#524DA9")
+	panel_style.border_color = Color("#8F8FEF")
+	panel_style.set_border_width_all(3)
+	panel_style.set_corner_radius_all(0) # Crisp γωνίες!
+	panel_style.content_margin_left = 20
+	panel_style.content_margin_right = 20
+	panel_style.content_margin_top = 15
+	panel_style.content_margin_bottom = 15
+	dialog.add_theme_stylebox_override("panel", panel_style)
+	
+	# 2. Στυλ κειμένου μέσα στο pop-up (Άσπρο με μαύρο #000000 outline)
+	var label = dialog.get_label()
+	label.add_theme_font_size_override("font_size", 18)
+	label.add_theme_color_override("font_color", Color.WHITE)
+	label.add_theme_color_override("font_outline_color", Color("#000000"))
+	label.add_theme_constant_override("outline_size", 4)
+	
+	# 3. Στυλ του κουμπιού "OK" (#8F8FEF φόντο, #000000 περίγραμμα & crisp γωνίες)
+	var ok_btn = dialog.get_ok_button()
+	ok_btn.add_theme_font_size_override("font_size", 16)
+	ok_btn.add_theme_color_override("font_color", Color.WHITE)
+	ok_btn.add_theme_color_override("font_outline_color", Color("#000000"))
+	ok_btn.add_theme_constant_override("outline_size", 3)
+	ok_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	
+	var btn_normal = StyleBoxFlat.new()
+	btn_normal.bg_color = Color("#8F8FEF")
+	btn_normal.border_color = Color("#000000")
+	btn_normal.set_border_width_all(2)
+	btn_normal.set_corner_radius_all(0) # Crisp γωνίες!
+	btn_normal.content_margin_left = 18
+	btn_normal.content_margin_right = 18
+	btn_normal.content_margin_top = 6
+	btn_normal.content_margin_bottom = 6
+	
+	var btn_hover = btn_normal.duplicate()
+	btn_hover.bg_color = Color("#524DA9")
+	btn_hover.border_color = Color("#8F8FEF")
+	
+	ok_btn.add_theme_stylebox_override("normal", btn_normal)
+	ok_btn.add_theme_stylebox_override("hover", btn_hover)
+	ok_btn.add_theme_stylebox_override("pressed", btn_hover)
+	ok_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	
+	add_child(dialog)
+	dialog.popup_centered()
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)
+
+# ==========================================
+# CONTRACT (4η ΜΕΡΑ)
+# ==========================================
+func _on_contract_desktop_button_pressed() -> void:
+	active_contract_window = open_or_restore(CONTRACT_WINDOW_SCENE, active_contract_window, null)
