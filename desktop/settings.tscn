@@ -1,0 +1,99 @@
+[gd_scene format=3 uid="uid://v485qdbltsfk"]
+
+[ext_resource type="Script" uid="uid://dc411su8gycga" path="res://minigame1/minigame_1.gd" id="1_q4tag"]
+[ext_resource type="Texture2D" uid="uid://p3fvy2lig6e7" path="res://assets/2026-12-15-130617-Drawing 48 (5).png" id="2_mwt7y"]
+[ext_resource type="Texture2D" uid="uid://dy0o8iao46ukr" path="res://assets/2026-12-15-130601-Drawing 47.png" id="3_6g55v"]
+[ext_resource type="Texture2D" uid="uid://c3mt357s14bqf" path="res://assets/2026-12-15-130841-Drawing 47 (5).png" id="4_u1lei"]
+[ext_resource type="Texture2D" uid="uid://dohnfv73h7y5b" path="res://assets/2026-12-15-130824-Drawing 47 (7).png" id="5_5fmet"]
+[ext_resource type="Texture2D" uid="uid://dr2mcq0txf72n" path="res://assets/2026-12-15-130828-Drawing 47 (3).png" id="6_b7t78"]
+[ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="7_h1yoe"]
+[ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="8_fhhpw"]
+[ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="9_i7doj"]
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ohm5"]
+texture = ExtResource("2_mwt7y")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy7pi"]
+texture = ExtResource("3_6g55v")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s4040"]
+texture = ExtResource("4_u1lei")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uujb8"]
+texture = ExtResource("5_5fmet")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mjk5u"]
+texture = ExtResource("4_u1lei")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycj00"]
+texture = ExtResource("6_b7t78")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tm5g1"]
+texture = ExtResource("6_b7t78")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w27xg"]
+texture = ExtResource("7_h1yoe")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ktjm7"]
+texture = ExtResource("8_fhhpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aemg4"]
+texture = ExtResource("8_fhhpw")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
+texture = ExtResource("9_i7doj")
+
+[node name="Node2D" type="Node2D" unique_id=1873396312]
+scale = Vector2(0.9, 0.9)
+script = ExtResource("1_q4tag")
+
+[node name="background" type="Panel" parent="." unique_id=334510237]
+offset_right = 1152.0
+offset_bottom = 648.0
+scale = Vector2(0.9, 0.9)
+theme_override_styles/panel = SubResource("StyleBoxTexture_3ohm5")
+metadata/_edit_use_anchors_ = true
+
+[node name="window" type="Panel" parent="." unique_id=1258330226]
+offset_right = 1152.0
+offset_bottom = 648.0
+scale = Vector2(0.9, 0.9)
+theme_override_styles/panel = SubResource("StyleBoxTexture_cy7pi")
+metadata/_edit_use_anchors_ = true
+
+[node name="HideWindow" type="Button" parent="window" unique_id=2077813635]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 14.0
+offset_right = 1008.0
+offset_bottom = 63.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_s4040")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uujb8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mjk5u")
+metadata/_edit_use_anchors_ = true
+
+[node name="closeWindow" type="Button" parent="window" unique_id=960473139]
+layout_mode = 0
+offset_left = 1073.0
+offset_top = 13.0
+offset_right = 1124.0
+offset_bottom = 62.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ycj00")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tm5g1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_w27xg")
+metadata/_edit_use_anchors_ = true
+
+[node name="fullWind" type="Button" parent="window" unique_id=41315671]
+layout_mode = 0
+offset_left = 1015.0
+offset_top = 14.0
+offset_right = 1066.0
+offset_bottom = 63.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ktjm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
+metadata/_edit_use_anchors_ = true
+
+[connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
+[connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]
+[connection signal="pressed" from="window/fullWind" to="." method="_on_full_wind_pressed"]

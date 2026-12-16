@@ -23,7 +23,7 @@ func _on_full_wind_pressed() -> void:
 	is_fullscreen = !is_fullscreen
 	if is_fullscreen:
 		position = Vector2.ZERO
-		scale = Vector2(1.1, 1.1)
+		scale = Vector2(1.12, 1.12)
 	else:
 		position = default_position
 		scale = default_scale

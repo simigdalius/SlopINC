@@ -54,15 +54,16 @@ func refresh_inbox_ui() -> void:
 		# --- ΚΟΥΜΠΙ DOWNLOAD (Εμφανίζεται ΜΟΝΟ όταν ανοίξει το mail και υπάρχει attachment) ---
 		var attachment_type = mail_data.get("attachment", "")
 		if is_expanded and attachment_type != "":
+			var is_already_downloaded = mail_data.get("is_downloaded", false)
 			
 			var dl_btn = Button.new()
+			dl_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN
+			dl_btn.add_theme_font_size_override("font_size", 18)
 			
-			dl_btn.size_flags_horizontal = Control.SIZE_SHRINK_BEGIN # Να μην πιάνει όλο το πλάτος
-			dl_btn.add_theme_font_size_override("font_size", 20)
 			# --- ΣΤΥΛ ΚΑΙ ΧΡΩΜΑ ΚΟΥΜΠΙΟΥ DOWNLOAD ---
 			var btn_normal = StyleBoxFlat.new()
-			btn_normal.bg_color = Color("#1b6b43") # Πράσινο φόντο
-			btn_normal.border_color = Color("#66e48a") # Φωτεινό πράσινο περίγραμμα
+			btn_normal.bg_color = Color("#1b6b43")
+			btn_normal.border_color = Color("#66e48a")
 			btn_normal.set_border_width_all(2)
 			btn_normal.set_corner_radius_all(4)
 			btn_normal.content_margin_left = 14
@@ -70,11 +71,9 @@ func refresh_inbox_ui() -> void:
 			btn_normal.content_margin_top = 6
 			btn_normal.content_margin_bottom = 6
 			
-			# Πιο φωτεινό χρώμα όταν περνάει το ποντίκι από πάνω (Hover)
 			var btn_hover = btn_normal.duplicate()
 			btn_hover.bg_color = Color("#258f5a")
 			
-			# Γκρι χρώμα αφού πατηθεί (Disabled / "Downloaded!")
 			var btn_disabled = btn_normal.duplicate()
 			btn_disabled.bg_color = Color("#2c3833")
 			btn_disabled.border_color = Color("#5a6e65")
@@ -84,24 +83,32 @@ func refresh_inbox_ui() -> void:
 			dl_btn.add_theme_stylebox_override("pressed", btn_hover)
 			dl_btn.add_theme_stylebox_override("disabled", btn_disabled)
 			
-			# Άσπρα γράμματα με μαύρο περίγραμμα
 			dl_btn.add_theme_color_override("font_color", Color.WHITE)
 			dl_btn.add_theme_color_override("font_hover_color", Color.WHITE)
 			dl_btn.add_theme_color_override("font_disabled_color", Color("#a0b0a8"))
 			dl_btn.add_theme_color_override("font_outline_color", Color.BLACK)
 			dl_btn.add_theme_constant_override("outline_size", 3)
-			dl_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
-			if attachment_type == "zip":
-				dl_btn.text = "Download tasks.zip"
-			elif attachment_type == "contract":
-				dl_btn.text = "Download Contract"
-				
-			# Όταν πατηθεί, ειδοποιεί τον GameManager να εμφανίσει το αρχείο στο Desktop!
-			dl_btn.pressed.connect(func():
-				GameManager.attachment_downloaded.emit(attachment_type)
+			
+			# Έλεγχος αν έχει ήδη κατέβει στο παρελθόν!
+			if is_already_downloaded:
 				dl_btn.text = "Downloaded!"
 				dl_btn.disabled = true
-			)
+				dl_btn.mouse_default_cursor_shape = Control.CURSOR_ARROW
+			else:
+				dl_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+				if attachment_type == "zip":
+					dl_btn.text = "Download tasks.zip"
+				elif attachment_type == "contract":
+					dl_btn.text = "Download Contract"
+					
+				dl_btn.pressed.connect(func():
+					mail_data["is_downloaded"] = true # Αποθηκεύεται μόνιμα στο email!
+					GameManager.attachment_downloaded.emit(attachment_type)
+					dl_btn.text = "Downloaded!"
+					dl_btn.disabled = true
+					dl_btn.mouse_default_cursor_shape = Control.CURSOR_ARROW
+				)
+				
 			content_vbox.add_child(dl_btn)
 			
 		panel.add_child(content_vbox)

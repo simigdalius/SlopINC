@@ -1,20 +1,23 @@
 extends Control
 
 # --- ΠΟΡΟΙ ΣΚΗΝΩΝ ---
-const WINDOW_1_SCENE = preload("res://minigame1/minigame1.tscn")
 const WINDOW_2_SCENE = preload("res://desktop/Information.tscn")
 const WINDOW_3_SCENE = preload("res://desktop/mail.tscn")
 const CONTRACT_WINDOW_SCENE = preload("res://desktop/contract.tscn")
 const TASKS_WINDOW_SCENE = preload("res://desktop/TasksZip.tscn")
 const TEXT_GENERATOR_SCENE = preload("res://desktop/helpTextgenerator.tscn")
-
+const TERMINAL = preload("res://minigame4/terminal.tscn")
+const PISCESAI = preload("res://desktop/piscesAI.tscn")
+const Settings = preload("res://desktop/settings.tscn")
 # --- ΕΝΕΡΓΑ ΠΑΡΑΘΥΡΑ ---
-var active_window_1 = null
 var active_window_2 = null
 var active_window_3 = null
 var active_text_window = null
 var active_tasks_window = null
 var active_contract_window = null
+var active_terminal_window = null
+var active_pisces_ai_window = null
+var active_settings_window = null
 
 var is_zip_extracted: bool = false
 var zip_context_menu: PopupMenu
@@ -25,6 +28,10 @@ var zip_context_menu: PopupMenu
 @onready var taskbar_btn_1: Button = $TaskbarButton
 @onready var taskbar_btn_2: Button = $TaskbarButton2
 @onready var mail_alarm = $mail/messageAlarm
+@onready var clock_label: Label = $ClockLabel
+@onready var end_of_day_popup: Control = $EndOfDayPopup
+@onready var next_day_btn: Button = $EndOfDayPopup/Button
+
 
 func _ready() -> void:
 	taskbar_btn_1.hide()
@@ -43,15 +50,15 @@ func _ready() -> void:
 	GameManager.attachment_downloaded.connect(_on_attachment_downloaded)
 	GameManager.new_mail_arrived.connect(_on_mail_notification_updated)
 	_on_mail_notification_updated(GameManager.get_unread_count())
-
-# ==========================================
-# ΕΦΑΡΜΟΓΗ 1 (Minigame 1)
-# ==========================================
-func _on_button_pressed() -> void:
-	active_window_1 = open_or_restore(WINDOW_1_SCENE, active_window_1, taskbar_btn_1)
+	end_of_day_popup.hide()
+	next_day_btn.pressed.connect(_on_next_day_pressed)
+	
+	# Αν δεν ξεκίνησε από το MainMenu (π.χ. αν έτρεξες κατευθείαν το Desktop.tscn για test)
+	if not GameManager.is_day_active:
+		GameManager.start_new_day()
 
 func _on_taskbar_btn_1_pressed() -> void:
-	toggle_from_taskbar(active_window_1)
+	toggle_from_taskbar(active_window_3)
 
 # ==========================================
 # ΕΦΑΡΜΟΓΗ 2 (Φάκελος Information - Button 6)
@@ -89,7 +96,6 @@ func _on_attachment_downloaded(file_type: String) -> void:
 	if file_type == "zip":
 		is_zip_extracted = false
 		zip_desktop_btn.text = ""
-		# ΒΑΛΕ ΤΟ ΔΙΚΟ ΣΟΥ PATH ΓΙΑ ΤΟ .ZIP ΕΔΩ:
 		set_button_background_image(zip_desktop_btn, "res://assets/2026-12-15-160856-Drawing 46 (3).png")
 		zip_desktop_btn.show()
 	elif file_type == "contract":
@@ -131,8 +137,10 @@ func _on_zip_button_gui_input(event: InputEvent) -> void:
 			if not is_zip_extracted:
 				show_extract_warning()
 			else:
+				var was_closed = not is_instance_valid(active_tasks_window)
 				active_tasks_window = open_or_restore(TASKS_WINDOW_SCENE, active_tasks_window, null)
-				
+				if was_closed:
+					active_tasks_window.open_txt_requested.connect(open_text_file)
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			if not is_zip_extracted:
 				zip_context_menu.position = Vector2i(get_global_mouse_position())
@@ -154,10 +162,10 @@ func set_button_background_image(btn: Control, image_path: String) -> void:
 		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 func _on_zip_context_menu_selected(id: int) -> void:
-	if id == 0:
+	if id == 0: # Extract Here
 		is_zip_extracted = true
+		GameManager.has_extracted_zip_today = true 
 		set_button_background_image(zip_desktop_btn, "res://assets/2026-12-15-160721-Drawing 46 (3).png")
-
 func show_extract_warning() -> void:
 	var dialog = AcceptDialog.new()
 	dialog.title = "Archive Error"
@@ -219,3 +227,37 @@ func show_extract_warning() -> void:
 # ==========================================
 func _on_contract_desktop_button_pressed() -> void:
 	active_contract_window = open_or_restore(CONTRACT_WINDOW_SCENE, active_contract_window, null)
+
+
+# ==========================================
+# ΝΕΕΣ ΕΦΑΡΜΟΓΕΣ (Settings, Terminal, Pisces AI)
+# ==========================================
+func _on_settings_pressed() -> void:
+	active_settings_window = open_or_restore(Settings, active_settings_window, null)
+
+func _on_terminal_pressed() -> void:
+	active_terminal_window = open_or_restore(TERMINAL, active_terminal_window, null)
+
+func _on_pisces_ai_pressed() -> void:
+	active_pisces_ai_window = open_or_restore(PISCESAI, active_pisces_ai_window, null)
+
+func _process(delta: float) -> void:
+	if not GameManager.is_day_active:
+		return
+		
+	GameManager.elapsed_work_seconds += delta
+	clock_label.text = GameManager.get_formatted_clock()
+	
+	# Μόλις περάσουν 8 λεπτά (480 δευτερόλεπτα -> 17:00)
+	if GameManager.elapsed_work_seconds >= GameManager.WORK_DAY_DURATION:
+		trigger_end_of_work_day()
+
+func trigger_end_of_work_day() -> void:
+	GameManager.is_day_active = false
+	clock_label.text = "17:00"
+	end_of_day_popup.show()
+	end_of_day_popup.move_to_front() # Το φέρνει πάνω από όλα τα ανοιχτά παράθυρα!
+
+func _on_next_day_pressed() -> void:
+	GameManager.advance_to_next_day() # Ανεβάζει το current_day (1 -> 2) και μηδενίζει τα tasks
+	get_tree().change_scene_to_file("res://desktop/mainmenu.tscn") # Βάλε το path του MainMenu.tscn
