@@ -74,6 +74,9 @@ texture = ExtResource("10_po46v")
 texture = ExtResource("10_po46v")
 modulate_color = Color(1, 0.38431373, 1, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3qp0"]
+bg_color = Color(0.05696433, 0.26677877, 0.26677886, 1)
+
 [node name="Node2D" type="Node2D" unique_id=1873396312]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_u3q3g")
@@ -139,10 +142,10 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 
 [node name="Button" type="Button" parent="." unique_id=941195769]
-offset_left = 88.888885
-offset_top = 293.33334
+offset_left = 88.88889
+offset_top = 338.88892
 offset_right = 231.11111
-offset_bottom = 435.55554
+offset_bottom = 481.1111
 theme_override_styles/normal = SubResource("StyleBoxTexture_cxhhk")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_hkmor")
 theme_override_styles/hover = SubResource("StyleBoxTexture_yd5xb")
@@ -158,9 +161,9 @@ horizontal_alignment = 1
 
 [node name="Button2" type="Button" parent="." unique_id=91318768]
 offset_left = 293.33334
-offset_top = 97.77779
+offset_top = 143.33334
 offset_right = 435.55557
-offset_bottom = 240.00002
+offset_bottom = 285.55557
 theme_override_styles/normal = SubResource("StyleBoxTexture_s7bou")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_jxxix")
 theme_override_styles/hover = SubResource("StyleBoxTexture_anydr")
@@ -175,10 +178,10 @@ text = "HelpTask4.txt"
 horizontal_alignment = 1
 
 [node name="Button3" type="Button" parent="." unique_id=534600264]
-offset_left = 88.88889
-offset_top = 97.77778
-offset_right = 231.11111
-offset_bottom = 240.0
+offset_left = 88.8889
+offset_top = 143.33334
+offset_right = 231.11113
+offset_bottom = 285.55557
 theme_override_styles/normal = SubResource("StyleBoxTexture_p37mp")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_7rtko")
 theme_override_styles/hover = SubResource("StyleBoxTexture_4yl6d")
@@ -201,6 +204,27 @@ offset_bottom = 57.777782
 theme_override_constants/outline_size = 3
 theme_override_font_sizes/font_size = 32
 text = "Information"
+
+[node name="Panel2" type="Panel" parent="." unique_id=1558087993]
+offset_left = 18.88889
+offset_top = 71.111115
+offset_right = 1011.11115
+offset_bottom = 111.111115
+theme_override_styles/panel = SubResource("StyleBoxFlat_e3qp0")
+
+[node name="Label" type="Label" parent="Panel2" unique_id=425973059]
+layout_mode = 0
+offset_left = 58.88889
+offset_right = 505.55557
+offset_bottom = 38.888893
+theme_override_font_sizes/font_size = 25
+text = "C:\\Users\\Jammer\\Desktop\\Information"
+vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Panel2" unique_id=660173084]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

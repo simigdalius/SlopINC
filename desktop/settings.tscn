@@ -1,6 +1,5 @@
 [gd_scene format=3 uid="uid://v485qdbltsfk"]
 
-[ext_resource type="Script" uid="uid://dc411su8gycga" path="res://minigame1/minigame_1.gd" id="1_q4tag"]
 [ext_resource type="Texture2D" uid="uid://p3fvy2lig6e7" path="res://assets/2026-12-15-130617-Drawing 48 (5).png" id="2_mwt7y"]
 [ext_resource type="Texture2D" uid="uid://dy0o8iao46ukr" path="res://assets/2026-12-15-130601-Drawing 47.png" id="3_6g55v"]
 [ext_resource type="Texture2D" uid="uid://c3mt357s14bqf" path="res://assets/2026-12-15-130841-Drawing 47 (5).png" id="4_u1lei"]
@@ -45,7 +44,6 @@ texture = ExtResource("9_i7doj")
 
 [node name="Node2D" type="Node2D" unique_id=1873396312]
 scale = Vector2(0.9, 0.9)
-script = ExtResource("1_q4tag")
 
 [node name="background" type="Panel" parent="." unique_id=334510237]
 offset_right = 1152.0

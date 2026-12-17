@@ -1,7 +1,14 @@
 extends BaseWindow
-
+const TERMINAL = preload("res://minigame1/minigame1.tscn")
+const TASK2 = preload("res://minigame2/task2.tscn")
+const TASK3 =preload("res://minigame3/task3.tscn")
 signal open_txt_requested(file_title: String, file_text: String)
+signal open_task2_requested
+signal open_task1_requested
+signal open_task3_requested
 
+func _on_task_1_pressed() -> void:
+	open_task1_requested.emit()
 func _ready() -> void:
 	super._ready() # Απαραίτητο για να δουλεύει το BaseWindow!
 
@@ -206,3 +213,11 @@ func _on_to_dolist_pressed() -> void:
 		code_text += "Task " + str(i) + ": " + status + "\n"
 		
 	open_txt_requested.emit("ToDoList", code_text)
+
+
+func _on_task_2_pressed() -> void:
+	open_task2_requested.emit()
+
+
+func _on_task_3_pressed() -> void:
+	open_task3_requested.emit()

@@ -1,0 +1,144 @@
+[gd_scene format=3 uid="uid://diwnh4c2v54db"]
+
+[ext_resource type="Script" uid="uid://ur37uq05gwoq" path="res://ending/badending.gd" id="1_fuggg"]
+[ext_resource type="Texture2D" uid="uid://dy0o8iao46ukr" path="res://assets/2026-12-15-130601-Drawing 47.png" id="2_tpks0"]
+[ext_resource type="Texture2D" uid="uid://c3mt357s14bqf" path="res://assets/2026-12-15-130841-Drawing 47 (5).png" id="3_fuggg"]
+[ext_resource type="Texture2D" uid="uid://dohnfv73h7y5b" path="res://assets/2026-12-15-130824-Drawing 47 (7).png" id="4_6mbr2"]
+[ext_resource type="Texture2D" uid="uid://dr2mcq0txf72n" path="res://assets/2026-12-15-130828-Drawing 47 (3).png" id="5_rpkb1"]
+[ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="6_0sboq"]
+[ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="7_kb236"]
+[ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="8_rkop7"]
+[ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="9_6mbr2"]
+[ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="10_rpkb1"]
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_evi6t"]
+bg_color = Color(0.0714575, 9.223055e-05, 0.1883294, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy7pi"]
+texture = ExtResource("2_tpks0")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s4040"]
+texture = ExtResource("3_fuggg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uujb8"]
+texture = ExtResource("4_6mbr2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mjk5u"]
+texture = ExtResource("3_fuggg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycj00"]
+texture = ExtResource("5_rpkb1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tm5g1"]
+texture = ExtResource("5_rpkb1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w27xg"]
+texture = ExtResource("6_0sboq")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ktjm7"]
+texture = ExtResource("7_kb236")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aemg4"]
+texture = ExtResource("7_kb236")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
+texture = ExtResource("8_rkop7")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0sboq"]
+texture = ExtResource("9_6mbr2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kb236"]
+texture = ExtResource("9_6mbr2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_rkop7"]
+texture = ExtResource("10_rpkb1")
+
+[node name="Node2D" type="Node2D" unique_id=1873396312]
+scale = Vector2(0.9, 0.9)
+script = ExtResource("1_fuggg")
+
+[node name="background" type="Panel" parent="." unique_id=334510237]
+offset_right = 1152.0
+offset_bottom = 648.0
+scale = Vector2(0.9, 0.9)
+theme_override_styles/panel = SubResource("StyleBoxFlat_evi6t")
+metadata/_edit_use_anchors_ = true
+
+[node name="window" type="Panel" parent="." unique_id=1258330226]
+offset_right = 1152.0
+offset_bottom = 648.0
+scale = Vector2(0.9, 0.9)
+theme_override_styles/panel = SubResource("StyleBoxTexture_cy7pi")
+metadata/_edit_use_anchors_ = true
+
+[node name="HideWindow" type="Button" parent="window" unique_id=2077813635]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 14.0
+offset_right = 1008.0
+offset_bottom = 63.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_s4040")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uujb8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mjk5u")
+metadata/_edit_use_anchors_ = true
+
+[node name="closeWindow" type="Button" parent="window" unique_id=960473139]
+layout_mode = 0
+offset_left = 1073.0
+offset_top = 13.0
+offset_right = 1124.0
+offset_bottom = 62.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ycj00")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tm5g1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_w27xg")
+metadata/_edit_use_anchors_ = true
+
+[node name="fullWind" type="Button" parent="window" unique_id=41315671]
+layout_mode = 0
+offset_left = 1015.0
+offset_top = 14.0
+offset_right = 1066.0
+offset_bottom = 63.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ktjm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
+metadata/_edit_use_anchors_ = true
+
+[node name="Button" type="Button" parent="." unique_id=1216923231]
+offset_left = 337.77777
+offset_top = 408.8889
+offset_right = 687.77783
+offset_bottom = 542.22217
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_0sboq")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kb236")
+theme_override_styles/hover = SubResource("StyleBoxTexture_rkop7")
+text = "QUIT"
+
+[node name="Label" type="Label" parent="." unique_id=283805327]
+offset_left = 33.333332
+offset_top = 164.44444
+offset_right = 1001.11115
+offset_bottom = 467.77783
+theme_override_font_sizes/font_size = 30
+text = "You gave SlopInc everything they wanted. 
+You embraced PiscesAI as the \"new revolution.\"
+ But let me ask you something:
+ is it really a revolution
+ if you can no longer do a single thing yourself?"
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="." unique_id=659733870]
+offset_left = 196.66666
+offset_top = 98.88889
+offset_right = 857.77783
+offset_bottom = 195.55557
+theme_override_font_sizes/font_size = 45
+text = "THANKS FOR PLAYING!"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
+[connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]
+[connection signal="pressed" from="window/fullWind" to="." method="_on_full_wind_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

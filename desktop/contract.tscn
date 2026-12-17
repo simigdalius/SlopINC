@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://cgmklw3wgmglc"]
 
-[ext_resource type="Texture2D" uid="uid://p3fvy2lig6e7" path="res://assets/2026-12-15-130617-Drawing 48 (5).png" id="1_nmkw4"]
+[ext_resource type="Script" uid="uid://f5qycflie3m7" path="res://desktop/contract.gd" id="1_rt0pl"]
 [ext_resource type="Texture2D" uid="uid://dy0o8iao46ukr" path="res://assets/2026-12-15-130601-Drawing 47.png" id="2_rt0pl"]
 [ext_resource type="Texture2D" uid="uid://c3mt357s14bqf" path="res://assets/2026-12-15-130841-Drawing 47 (5).png" id="3_38tgt"]
 [ext_resource type="Texture2D" uid="uid://dohnfv73h7y5b" path="res://assets/2026-12-15-130824-Drawing 47 (7).png" id="4_8cnp7"]
@@ -8,9 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="6_0i0v2"]
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="7_f02pn"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="8_lfo08"]
+[ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="9_38tgt"]
+[ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="10_8cnp7"]
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ohm5"]
-texture = ExtResource("1_nmkw4")
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_38tgt"]
+bg_color = Color(0.54108244, 0.51612747, 0.348927, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy7pi"]
 texture = ExtResource("2_rt0pl")
@@ -42,14 +44,24 @@ texture = ExtResource("7_f02pn")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
 texture = ExtResource("8_lfo08")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8cnp7"]
+texture = ExtResource("9_38tgt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_trwq2"]
+texture = ExtResource("9_38tgt")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0i0v2"]
+texture = ExtResource("10_8cnp7")
+
 [node name="Node2D" type="Node2D" unique_id=1873396312]
 scale = Vector2(0.9, 0.9)
+script = ExtResource("1_rt0pl")
 
 [node name="background" type="Panel" parent="." unique_id=334510237]
 offset_right = 1152.0
 offset_bottom = 648.0
 scale = Vector2(0.9, 0.9)
-theme_override_styles/panel = SubResource("StyleBoxTexture_3ohm5")
+theme_override_styles/panel = SubResource("StyleBoxFlat_38tgt")
 metadata/_edit_use_anchors_ = true
 
 [node name="window" type="Panel" parent="." unique_id=1258330226]
@@ -91,6 +103,44 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ktjm7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 metadata/_edit_use_anchors_ = true
+
+[node name="Label" type="Label" parent="." unique_id=483093236]
+offset_left = 17.777779
+offset_top = 71.111115
+offset_right = 1013.3334
+offset_bottom = 382.22223
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 40
+text = "CONTRACT
+To keep working here, you must sign this contract.
+
+Terms of Agreement:
+You agree to use Pisces AI for every single task."
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="." unique_id=1508708177]
+offset_left = 88.88889
+offset_top = 382.22223
+offset_right = 438.88892
+offset_bottom = 515.55554
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_8cnp7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_trwq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0i0v2")
+text = "ACCEPT"
+
+[node name="Button2" type="Button" parent="." unique_id=1262123887]
+offset_left = 577.7778
+offset_top = 382.22223
+offset_right = 927.7778
+offset_bottom = 515.5556
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 25
+theme_override_styles/normal = SubResource("StyleBoxTexture_8cnp7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_trwq2")
+theme_override_styles/hover = SubResource("StyleBoxTexture_0i0v2")
+text = "DECLINE"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

@@ -1,3 +1,302 @@
-[gd_scene format=3 uid="uid://fdf2xmmid2hy"]
+[gd_scene format=4 uid="uid://fdf2xmmid2hy"]
 
-[node name="Node2D" type="Node2D" unique_id=1934757098]
+[ext_resource type="Script" uid="uid://dothuwyyy06ae" path="res://minigame2/task_2.gd" id="1_g8ii2"]
+[ext_resource type="Texture2D" uid="uid://dy0o8iao46ukr" path="res://assets/2026-12-15-130601-Drawing 47.png" id="2_g8ii2"]
+[ext_resource type="Texture2D" uid="uid://c3mt357s14bqf" path="res://assets/2026-12-15-130841-Drawing 47 (5).png" id="3_m6dqi"]
+[ext_resource type="Texture2D" uid="uid://dohnfv73h7y5b" path="res://assets/2026-12-15-130824-Drawing 47 (7).png" id="4_4k58j"]
+[ext_resource type="Texture2D" uid="uid://dr2mcq0txf72n" path="res://assets/2026-12-15-130828-Drawing 47 (3).png" id="5_l4yi2"]
+[ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="6_1ijbb"]
+[ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="7_as6rs"]
+[ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="8_qfgbr"]
+[ext_resource type="Texture2D" uid="uid://cv2py2s55mea1" path="res://assets/2026-12-15-130607-Drawing 47 (2).png" id="9_gch75"]
+[ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="10_omlch"]
+[ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="11_6tdkp"]
+[ext_resource type="Script" uid="uid://cba45p48h0vse" path="res://minigame2/character_body_2d.gd" id="12_4k58j"]
+[ext_resource type="Texture2D" uid="uid://cx6n08jlwgjci" path="res://assets/2026-12-15-130652-Drawing 49.png" id="12_m6dqi"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qsoc5"]
+size = Vector2(27.777779, 588.8889)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjot4"]
+bg_color = Color(0, 0.09803922, 0.19215687, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6xvnd"]
+bg_color = Color(0.16544238, 0.18961674, 0.37180874, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yeo7a"]
+bg_color = Color(0, 0.05014216, 0.11480362, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy7pi"]
+texture = ExtResource("2_g8ii2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_s4040"]
+texture = ExtResource("3_m6dqi")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uujb8"]
+texture = ExtResource("4_4k58j")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mjk5u"]
+texture = ExtResource("3_m6dqi")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ycj00"]
+texture = ExtResource("5_l4yi2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tm5g1"]
+texture = ExtResource("5_l4yi2")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w27xg"]
+texture = ExtResource("6_1ijbb")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ktjm7"]
+texture = ExtResource("7_as6rs")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_aemg4"]
+texture = ExtResource("7_as6rs")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
+texture = ExtResource("8_qfgbr")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4k58j"]
+size = Vector2(1047.7778, 25.555563)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_l4yi2"]
+size = Vector2(405, 19.444382)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1ijbb"]
+size = Vector2(439.99988, 24.444458)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_as6rs"]
+size = Vector2(32.77777, 375.5556)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_qfgbr"]
+size = Vector2(144.44449, 18.055553)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_gch75"]
+size = Vector2(96.1111, 27.777779)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_omlch"]
+size = Vector2(375.55548, 26.666672)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6tdkp"]
+size = Vector2(75.55556, 20)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ahwsl"]
+size = Vector2(136.1112, 30.000015)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6idl3"]
+size = Vector2(38.888893, 59.44453)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_xi8w3"]
+texture = ExtResource("12_m6dqi")
+0:0/0 = 0
+
+[sub_resource type="TileSet" id="TileSet_mmgpb"]
+sources/0 = SubResource("TileSetAtlasSource_xi8w3")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prsd6"]
+bg_color = Color(0.5049766, 0.58808434, 0.84750587, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eaifj"]
+texture = ExtResource("9_gch75")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_lkrgc"]
+texture = ExtResource("10_omlch")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cxub5"]
+texture = ExtResource("10_omlch")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qj803"]
+texture = ExtResource("11_6tdkp")
+
+[node name="Node2D" type="Node2D" unique_id=1873396312]
+scale = Vector2(0.9, 0.9)
+script = ExtResource("1_g8ii2")
+
+[node name="Area2D" type="StaticBody2D" parent="." unique_id=1485728764]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1717671672]
+position = Vector2(3.8888893, 284.44446)
+shape = SubResource("RectangleShape2D_qsoc5")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="Area2D" unique_id=1346615063]
+position = Vector2(1033.3334, 288.88895)
+shape = SubResource("RectangleShape2D_qsoc5")
+
+[node name="background" type="Panel" parent="." unique_id=334510237]
+offset_right = 1152.0
+offset_bottom = 648.0
+scale = Vector2(0.9, 0.9)
+theme_override_styles/panel = SubResource("StyleBoxFlat_xjot4")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel" type="Panel" parent="." unique_id=636484119]
+offset_left = 15.555556
+offset_top = 386.6667
+offset_right = 1018.8889
+offset_bottom = 570.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_6xvnd")
+
+[node name="Panel2" type="Panel" parent="Panel" unique_id=1108371183]
+layout_mode = 0
+offset_left = -15.555556
+offset_top = -386.6667
+offset_right = 1013.3334
+offset_bottom = -183.33334
+theme_override_styles/panel = SubResource("StyleBoxFlat_yeo7a")
+
+[node name="window" type="Panel" parent="." unique_id=1258330226]
+offset_right = 1152.0
+offset_bottom = 648.0
+scale = Vector2(0.9, 0.9)
+theme_override_styles/panel = SubResource("StyleBoxTexture_cy7pi")
+metadata/_edit_use_anchors_ = true
+
+[node name="HideWindow" type="Button" parent="window" unique_id=2077813635]
+layout_mode = 0
+offset_left = 957.0
+offset_top = 14.0
+offset_right = 1008.0
+offset_bottom = 63.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_s4040")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_uujb8")
+theme_override_styles/hover = SubResource("StyleBoxTexture_mjk5u")
+metadata/_edit_use_anchors_ = true
+
+[node name="closeWindow" type="Button" parent="window" unique_id=960473139]
+layout_mode = 0
+offset_left = 1073.0
+offset_top = 13.0
+offset_right = 1124.0
+offset_bottom = 62.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ycj00")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_tm5g1")
+theme_override_styles/hover = SubResource("StyleBoxTexture_w27xg")
+metadata/_edit_use_anchors_ = true
+
+[node name="fullWind" type="Button" parent="window" unique_id=41315671]
+layout_mode = 0
+offset_left = 1015.0
+offset_top = 14.0
+offset_right = 1066.0
+offset_bottom = 63.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_ktjm7")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
+theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
+metadata/_edit_use_anchors_ = true
+
+[node name="map" type="StaticBody2D" parent="." unique_id=1748102114]
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="map" unique_id=505930659]
+position = Vector2(523.889, 576.6667)
+shape = SubResource("RectangleShape2D_4k58j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="map" unique_id=1105851606]
+position = Vector2(191.11111, 445.83334)
+shape = SubResource("RectangleShape2D_l4yi2")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="map" unique_id=1571645408]
+position = Vector2(703.33344, 445.55557)
+shape = SubResource("RectangleShape2D_1ijbb")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="map" unique_id=1350808542]
+position = Vector2(768.0556, 256.6667)
+shape = SubResource("RectangleShape2D_as6rs")
+
+[node name="CollisionShape2D5" type="CollisionShape2D" parent="map" unique_id=337214676]
+position = Vector2(457.7778, 298.8889)
+shape = SubResource("RectangleShape2D_qfgbr")
+
+[node name="CollisionShape2D6" type="CollisionShape2D" parent="map" unique_id=927645243]
+position = Vector2(721.3889, 371.1111)
+shape = SubResource("RectangleShape2D_gch75")
+
+[node name="CollisionShape2D7" type="CollisionShape2D" parent="map" unique_id=1008470147]
+position = Vector2(205.55557, 300)
+shape = SubResource("RectangleShape2D_qfgbr")
+
+[node name="CollisionShape2D8" type="CollisionShape2D" parent="map" unique_id=1812060387]
+position = Vector2(-7.777778, 227.77779)
+shape = SubResource("RectangleShape2D_qfgbr")
+
+[node name="CollisionShape2D9" type="CollisionShape2D" parent="map" unique_id=1295266498]
+position = Vector2(276.6667, 189.86113)
+shape = SubResource("RectangleShape2D_qfgbr")
+
+[node name="CollisionShape2D10" type="CollisionShape2D" parent="map" unique_id=1369546509]
+position = Vector2(598.8889, 192.22223)
+shape = SubResource("RectangleShape2D_omlch")
+
+[node name="CollisionShape2D11" type="CollisionShape2D" parent="map" unique_id=2120125065]
+position = Vector2(1001.11115, 307.7778)
+shape = SubResource("RectangleShape2D_6tdkp")
+
+[node name="CollisionShape2D12" type="CollisionShape2D" parent="map" unique_id=2115377849]
+position = Vector2(836.94446, 236.11115)
+shape = SubResource("RectangleShape2D_ahwsl")
+
+[node name="CharacterBody2D" type="CharacterBody2D" parent="." unique_id=548627426]
+script = ExtResource("12_4k58j")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CharacterBody2D" unique_id=1393285170]
+position = Vector2(42.222225, 405.55557)
+shape = SubResource("RectangleShape2D_6idl3")
+
+[node name="Sprite2D" type="Sprite2D" parent="CharacterBody2D" unique_id=1212364116]
+position = Vector2(42.263893, 404.20837)
+scale = Vector2(5.4087305, 8.186514)
+texture = ExtResource("6_1ijbb")
+
+[node name="TileMapLayer" type="TileMapLayer" parent="." unique_id=9054025]
+tile_map_data = PackedByteArray("AAAIABIAAAAAAAAAAAAJABIAAAAAAAAAAAAKABIAAAAAAAAAAAALABIAAAAAAAAAAAAMABIAAAAAAAAAAAANABIAAAAAAAAAAAAOABIAAAAAAAAAAAAPABIAAAAAAAAAAAAQABIAAAAAAAAAAAARABIAAAAAAAAAAAARABMAAAAAAAAAAAAQABMAAAAAAAAAAAAPABMAAAAAAAAAAAAOABMAAAAAAAAAAAANABMAAAAAAAAAAAAMABMAAAAAAAAAAAALABMAAAAAAAAAAAAKABMAAAAAAAAAAAAJABMAAAAAAAAAAAAIABMAAAAAAAAAAAADAA0AAAAAAAAAAAACAA0AAAAAAAAAAAABAA0AAAAAAAAAAAAAAA0AAAAAAAAAAAD//w0AAAAAAAAAAAD//w4AAAAAAAAAAAAAAA4AAAAAAAAAAAABAA4AAAAAAAAAAAACAA4AAAAAAAAAAAADAA4AAAAAAAAAAAAAABsAAAAAAAAAAAABABsAAAAAAAAAAAACABsAAAAAAAAAAAADABsAAAAAAAAAAAAEABsAAAAAAAAAAAAFABsAAAAAAAAAAAAGABsAAAAAAAAAAAAHABsAAAAAAAAAAAAIABsAAAAAAAAAAAAJABsAAAAAAAAAAAAKABsAAAAAAAAAAAALABsAAAAAAAAAAAAMABsAAAAAAAAAAAANABsAAAAAAAAAAAAOABsAAAAAAAAAAAAPABsAAAAAAAAAAAAQABsAAAAAAAAAAAARABsAAAAAAAAAAAASABsAAAAAAAAAAAATABsAAAAAAAAAAAAUABsAAAAAAAAAAAAVABsAAAAAAAAAAAAWABsAAAAAAAAAAAAXABsAAAAAAAAAAAAYABsAAAAAAAAAAAAYABwAAAAAAAAAAAAXABwAAAAAAAAAAAAWABwAAAAAAAAAAAAVABwAAAAAAAAAAAAUABwAAAAAAAAAAAATABwAAAAAAAAAAAASABwAAAAAAAAAAAARABwAAAAAAAAAAAAQABwAAAAAAAAAAAAPABwAAAAAAAAAAAAOABwAAAAAAAAAAAANABwAAAAAAAAAAAAMABwAAAAAAAAAAAALABwAAAAAAAAAAAAKABwAAAAAAAAAAAAJABwAAAAAAAAAAAAIABwAAAAAAAAAAAAHABwAAAAAAAAAAAAGABwAAAAAAAAAAAAFABwAAAAAAAAAAAAEABwAAAAAAAAAAAADABwAAAAAAAAAAAACABwAAAAAAAAAAAABABwAAAAAAAAAAAAAABwAAAAAAAAAAAAeABsAAAAAAAAAAAAfABsAAAAAAAAAAAAgABsAAAAAAAAAAAAhABsAAAAAAAAAAAAiABsAAAAAAAAAAAAjABsAAAAAAAAAAAAkABsAAAAAAAAAAAAlABsAAAAAAAAAAAAmABsAAAAAAAAAAAAnABsAAAAAAAAAAAAoABsAAAAAAAAAAAApABsAAAAAAAAAAAAqABsAAAAAAAAAAAArABsAAAAAAAAAAAAsABsAAAAAAAAAAAAtABsAAAAAAAAAAAAuABsAAAAAAAAAAAAvABsAAAAAAAAAAAAwABsAAAAAAAAAAAAxABsAAAAAAAAAAAAyABsAAAAAAAAAAAAzABsAAAAAAAAAAAA0ABsAAAAAAAAAAAA1ABsAAAAAAAAAAAA2ABsAAAAAAAAAAAA3ABsAAAAAAAAAAAA4ABsAAAAAAAAAAAA5ABsAAAAAAAAAAAA5ABwAAAAAAAAAAAA4ABwAAAAAAAAAAAA3ABwAAAAAAAAAAAA2ABwAAAAAAAAAAAA1ABwAAAAAAAAAAAA0ABwAAAAAAAAAAAAzABwAAAAAAAAAAAAyABwAAAAAAAAAAAAxABwAAAAAAAAAAAAwABwAAAAAAAAAAAAvABwAAAAAAAAAAAAuABwAAAAAAAAAAAAtABwAAAAAAAAAAAAsABwAAAAAAAAAAAArABwAAAAAAAAAAAAqABwAAAAAAAAAAAApABwAAAAAAAAAAAAoABwAAAAAAAAAAAAnABwAAAAAAAAAAAAmABwAAAAAAAAAAAAlABwAAAAAAAAAAAAkABwAAAAAAAAAAAAjABwAAAAAAAAAAAAiABwAAAAAAAAAAAAhABwAAAAAAAAAAAAgABwAAAAAAAAAAAAfABwAAAAAAAAAAAAeABwAAAAAAAAAAAAvABoAAAAAAAAAAAAvABkAAAAAAAAAAAAvABgAAAAAAAAAAAAvABcAAAAAAAAAAAAvABYAAAAAAAAAAAAvABUAAAAAAAAAAAAvABQAAAAAAAAAAAAvABMAAAAAAAAAAAAvABIAAAAAAAAAAAAvABEAAAAAAAAAAAAvABAAAAAAAAAAAAAvAA8AAAAAAAAAAAAvAA4AAAAAAAAAAAAvAA0AAAAAAAAAAAAvAAwAAAAAAAAAAAAvAAsAAAAAAAAAAAAvAAoAAAAAAAAAAAAvAAkAAAAAAAAAAAAvAAgAAAAAAAAAAAAvAAcAAAAAAAAAAAAvAAYAAAAAAAAAAAAvAAUAAAAAAAAAAAAvAAQAAAAAAAAAAAAwAAUAAAAAAAAAAAAwAAYAAAAAAAAAAAAwAAcAAAAAAAAAAAAwAAgAAAAAAAAAAAAwAAkAAAAAAAAAAAAwAAoAAAAAAAAAAAAwAAQAAAAAAAAAAAAwAAsAAAAAAAAAAAAwAAwAAAAAAAAAAAAwAA0AAAAAAAAAAAAwAA4AAAAAAAAAAAAwAA8AAAAAAAAAAAAwABAAAAAAAAAAAAAwABEAAAAAAAAAAAAwABIAAAAAAAAAAAAwABMAAAAAAAAAAAAwABQAAAAAAAAAAAAwABUAAAAAAAAAAAAwABYAAAAAAAAAAAAwABcAAAAAAAAAAAAwABgAAAAAAAAAAAAwABkAAAAAAAAAAAAwABoAAAAAAAAAAAAuABYAAAAAAAAAAAAtABYAAAAAAAAAAAAsABYAAAAAAAAAAAArABYAAAAAAAAAAAAqABYAAAAAAAAAAAAuABcAAAAAAAAAAAAtABcAAAAAAAAAAAAsABcAAAAAAAAAAAArABcAAAAAAAAAAAAqABcAAAAAAAAAAAAuAAsAAAAAAAAAAAAtAAsAAAAAAAAAAAAsAAsAAAAAAAAAAAArAAsAAAAAAAAAAAAqAAsAAAAAAAAAAAApAAsAAAAAAAAAAAAoAAsAAAAAAAAAAAAnAAsAAAAAAAAAAAAmAAsAAAAAAAAAAAAlAAsAAAAAAAAAAAAkAAsAAAAAAAAAAAAjAAsAAAAAAAAAAAAiAAsAAAAAAAAAAAAhAAsAAAAAAAAAAAAgAAsAAAAAAAAAAAAfAAsAAAAAAAAAAAAeAAsAAAAAAAAAAAAdAAsAAAAAAAAAAAAcAAsAAAAAAAAAAAAbAAsAAAAAAAAAAAAaAAsAAAAAAAAAAAAuAAwAAAAAAAAAAAAtAAwAAAAAAAAAAAAsAAwAAAAAAAAAAAArAAwAAAAAAAAAAAAqAAwAAAAAAAAAAAApAAwAAAAAAAAAAAAoAAwAAAAAAAAAAAAnAAwAAAAAAAAAAAAmAAwAAAAAAAAAAAAlAAwAAAAAAAAAAAAkAAwAAAAAAAAAAAAjAAwAAAAAAAAAAAAiAAwAAAAAAAAAAAAhAAwAAAAAAAAAAAAgAAwAAAAAAAAAAAAfAAwAAAAAAAAAAAAeAAwAAAAAAAAAAAAdAAwAAAAAAAAAAAAcAAwAAAAAAAAAAAAbAAwAAAAAAAAAAAAaAAwAAAAAAAAAAAAgABIAAAAAAAAAAAAfABIAAAAAAAAAAAAeABIAAAAAAAAAAAAdABIAAAAAAAAAAAAcABIAAAAAAAAAAAAbABIAAAAAAAAAAAAaABIAAAAAAAAAAAAZABIAAAAAAAAAAAAYABIAAAAAAAAAAAAgABMAAAAAAAAAAAAfABMAAAAAAAAAAAAeABMAAAAAAAAAAAAdABMAAAAAAAAAAAAcABMAAAAAAAAAAAAbABMAAAAAAAAAAAAaABMAAAAAAAAAAAAZABMAAAAAAAAAAAAYABMAAAAAAAAAAAAVAAsAAAAAAAAAAAAUAAsAAAAAAAAAAAATAAsAAAAAAAAAAAASAAsAAAAAAAAAAAARAAsAAAAAAAAAAAAQAAsAAAAAAAAAAAAPAAsAAAAAAAAAAAAOAAsAAAAAAAAAAAANAAsAAAAAAAAAAAANAAwAAAAAAAAAAAAOAAwAAAAAAAAAAAAPAAwAAAAAAAAAAAAQAAwAAAAAAAAAAAARAAwAAAAAAAAAAAASAAwAAAAAAAAAAAATAAwAAAAAAAAAAAAUAAwAAAAAAAAAAAAVAAwAAAAAAAAAAAA/ABMAAAAAAAAAAAA+ABMAAAAAAAAAAAA9ABMAAAAAAAAAAAA8ABMAAAAAAAAAAAA3AA4AAAAAAAAAAAA2AA4AAAAAAAAAAAA1AA4AAAAAAAAAAAA0AA4AAAAAAAAAAAAzAA4AAAAAAAAAAAAyAA4AAAAAAAAAAAAxAA4AAAAAAAAAAAA=")
+tile_set = SubResource("TileSet_mmgpb")
+
+[node name="EndOfDayPopup" type="Control" parent="." unique_id=991877922]
+layout_mode = 3
+anchors_preset = 0
+offset_left = 392.0
+offset_top = 232.0
+offset_right = 694.0
+offset_bottom = 429.0
+
+[node name="Panel2" type="Panel" parent="EndOfDayPopup" unique_id=604236181]
+layout_mode = 0
+offset_right = 297.0
+offset_bottom = 194.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_prsd6")
+
+[node name="Panel" type="Panel" parent="EndOfDayPopup" unique_id=1501782619]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -4.0
+offset_right = 316.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_eaifj")
+
+[node name="Label" type="Label" parent="EndOfDayPopup" unique_id=1985046108]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 28.0
+offset_right = 281.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "find the lost 5 files!
+A and D to move
+space to jump"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="EndOfDayPopup" unique_id=2116646840]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 120.0
+offset_right = 224.0
+offset_bottom = 184.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_lkrgc")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_cxub5")
+theme_override_styles/hover = SubResource("StyleBoxTexture_qj803")
+text = "OK"
+
+[connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
+[connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]
+[connection signal="pressed" from="window/fullWind" to="." method="_on_full_wind_pressed"]
+[connection signal="pressed" from="EndOfDayPopup/Button" to="." method="_on_button_pressed"]

@@ -2,7 +2,7 @@ extends Node
 
 signal new_mail_arrived(unread_count: int)
 signal attachment_downloaded(file_type: String) 
-
+signal task_completed(task_id: int)
 var current_day: int = 1
 var is_day_active: bool = false
 var elapsed_work_seconds: float = 0.0
@@ -180,3 +180,9 @@ func get_unread_count() -> int:
 
 func emit_unread_status() -> void:
 	new_mail_arrived.emit(get_unread_count())
+
+# --- ΔΙΑΧΕΙΡΙΣΗ TASKS ---
+func complete_task(task_id: int) -> void:
+	if task_id not in completed_tasks_today:
+		completed_tasks_today.append(task_id)
+		task_completed.emit(task_id)

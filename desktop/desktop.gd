@@ -9,6 +9,10 @@ const TEXT_GENERATOR_SCENE = preload("res://desktop/helpTextgenerator.tscn")
 const TERMINAL = preload("res://minigame4/terminal.tscn")
 const PISCESAI = preload("res://desktop/piscesAI.tscn")
 const Settings = preload("res://desktop/settings.tscn")
+const MINIGAME1 = preload("res://minigame1/minigame1.tscn")
+const TASK2 = preload("res://minigame2/task2.tscn")
+const TASK3 = preload("res://minigame3/task3.tscn")
+
 # --- ΕΝΕΡΓΑ ΠΑΡΑΘΥΡΑ ---
 var active_window_2 = null
 var active_window_3 = null
@@ -18,10 +22,11 @@ var active_contract_window = null
 var active_terminal_window = null
 var active_pisces_ai_window = null
 var active_settings_window = null
-
 var is_zip_extracted: bool = false
 var zip_context_menu: PopupMenu
-
+var active_minigame1_window = null
+var active_task2_window = null
+var active_task3_window = null
 # --- NODES ΤΟΥ DESKTOP ---
 @onready var zip_desktop_btn = $ZipDesktopButton
 @onready var contract_desktop_btn = $ContractDesktopButton
@@ -141,10 +146,22 @@ func _on_zip_button_gui_input(event: InputEvent) -> void:
 				active_tasks_window = open_or_restore(TASKS_WINDOW_SCENE, active_tasks_window, null)
 				if was_closed:
 					active_tasks_window.open_txt_requested.connect(open_text_file)
+					active_tasks_window.open_task1_requested.connect(_on_open_task1)
+					active_tasks_window.open_task2_requested.connect(_on_open_task2) 
+					active_tasks_window.open_task3_requested.connect(_on_open_task3) 
 		elif event.button_index == MOUSE_BUTTON_RIGHT:
 			if not is_zip_extracted:
 				zip_context_menu.position = Vector2i(get_global_mouse_position())
 				zip_context_menu.popup()
+
+func _on_open_task1() -> void:
+	active_minigame1_window = open_or_restore(MINIGAME1, active_minigame1_window, null)
+
+func _on_open_task2() -> void:
+	active_task2_window = open_or_restore(TASK2, active_task2_window, null)
+
+func _on_open_task3() -> void:
+	active_task3_window = open_or_restore(TASK3, active_task3_window, null)
 
 func set_button_background_image(btn: Control, image_path: String) -> void:
 	var tex = load(image_path)

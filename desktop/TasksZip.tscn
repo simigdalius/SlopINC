@@ -8,7 +8,11 @@
 [ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="6_87a4a"]
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="7_5fvaj"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="8_5hjej"]
-[ext_resource type="Texture2D" uid="uid://c7ognf7tt03jb" path="res://icon.svg" id="10_gndtd"]
+[ext_resource type="Texture2D" uid="uid://dkk875ukeiqbm" path="res://assets/2026-12-17-170835-Drawing 46 (3).png" id="9_87a4a"]
+[ext_resource type="Texture2D" uid="uid://cf1wyf4coddqv" path="res://assets/2026-12-17-170901-Drawing 46 (3).png" id="10_5fvaj"]
+[ext_resource type="Texture2D" uid="uid://dw8a78wkrudva" path="res://assets/2026-12-17-170936-Drawing 46 (3).png" id="11_5hjej"]
+[ext_resource type="Texture2D" uid="uid://dye6jfnndbg0l" path="res://assets/2026-12-17-170731-Drawing 46 (3).png" id="12_xenis"]
+[ext_resource type="Texture2D" uid="uid://dqt75ivuuceog" path="res://assets/2026-12-15-160414-Drawing 46 (3).png" id="13_11aus"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_jj2e7"]
 bg_color = Color(0.24436513, 0.39424354, 0.49101406, 1)
@@ -46,8 +50,55 @@ texture = ExtResource("7_5fvaj")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
 texture = ExtResource("8_5hjej")
 
-[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_jj2e7"]
-texture = ExtResource("10_gndtd")
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_wb40f"]
+texture = ExtResource("9_87a4a")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_xk3yh"]
+texture = ExtResource("9_87a4a")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_geiqo"]
+texture = ExtResource("9_87a4a")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_gnpk8"]
+texture = ExtResource("11_5hjej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_k5w5x"]
+texture = ExtResource("11_5hjej")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_knt4l"]
+texture = ExtResource("11_5hjej")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_q066j"]
+texture = ExtResource("10_5fvaj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_flljp"]
+texture = ExtResource("10_5fvaj")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_ox0wt"]
+texture = ExtResource("10_5fvaj")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_o8deo"]
+texture = ExtResource("12_xenis")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0bywl"]
+texture = ExtResource("12_xenis")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_uni6w"]
+texture = ExtResource("12_xenis")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_p1shr"]
+texture = ExtResource("13_11aus")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kmvwh"]
+texture = ExtResource("13_11aus")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3bxt5"]
+texture = ExtResource("13_11aus")
+modulate_color = Color(1, 0.38431373, 1, 1)
 
 [node name="Node2D" type="Node2D" unique_id=1873396312]
 scale = Vector2(0.9, 0.9)
@@ -75,6 +126,11 @@ offset_bottom = 38.888893
 theme_override_font_sizes/font_size = 25
 text = "C:\\Users\\Jammer\\Desktop\\tasks"
 vertical_alignment = 1
+
+[node name="Panel" type="Panel" parent="Panel" unique_id=1448509453]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 40.0
 
 [node name="window" type="Panel" parent="." unique_id=1258330226]
 offset_right = 1152.0
@@ -116,14 +172,16 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 metadata/_edit_use_anchors_ = true
 
-[node name="Button" type="Button" parent="." unique_id=1612442810]
+[node name="Task1" type="Button" parent="." unique_id=1612442810]
 offset_left = 78.88889
 offset_top = 151.11111
 offset_right = 194.8889
 offset_bottom = 252.11111
-theme_override_styles/normal = SubResource("StyleBoxTexture_jj2e7")
+theme_override_styles/normal = SubResource("StyleBoxTexture_wb40f")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_xk3yh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_geiqo")
 
-[node name="Label" type="Label" parent="Button" unique_id=1584867396]
+[node name="Label" type="Label" parent="Task1" unique_id=1584867396]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 108.0
@@ -132,14 +190,16 @@ offset_bottom = 138.0
 text = "TASK1.apk"
 horizontal_alignment = 1
 
-[node name="Button2" type="Button" parent="." unique_id=218658006]
+[node name="Task2" type="Button" parent="." unique_id=218658006]
 offset_left = 283.33334
 offset_top = 151.11113
 offset_right = 399.33334
 offset_bottom = 252.11113
-theme_override_styles/normal = SubResource("StyleBoxTexture_jj2e7")
+theme_override_styles/normal = SubResource("StyleBoxTexture_gnpk8")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_k5w5x")
+theme_override_styles/hover = SubResource("StyleBoxTexture_knt4l")
 
-[node name="Label" type="Label" parent="Button2" unique_id=1728617246]
+[node name="Label" type="Label" parent="Task2" unique_id=1728617246]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 108.0
@@ -148,14 +208,16 @@ offset_bottom = 138.0
 text = "TASK2.apk"
 horizontal_alignment = 1
 
-[node name="Button3" type="Button" parent="." unique_id=1362956549]
+[node name="task3" type="Button" parent="." unique_id=1362956549]
 offset_left = 478.88892
 offset_top = 151.11113
 offset_right = 594.8889
 offset_bottom = 252.11113
-theme_override_styles/normal = SubResource("StyleBoxTexture_jj2e7")
+theme_override_styles/normal = SubResource("StyleBoxTexture_q066j")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_flljp")
+theme_override_styles/hover = SubResource("StyleBoxTexture_ox0wt")
 
-[node name="Label" type="Label" parent="Button3" unique_id=230922265]
+[node name="Label" type="Label" parent="task3" unique_id=230922265]
 layout_mode = 0
 offset_left = 3.0
 offset_top = 108.0
@@ -169,7 +231,9 @@ offset_left = 674.4445
 offset_top = 151.11113
 offset_right = 790.4445
 offset_bottom = 252.11113
-theme_override_styles/normal = SubResource("StyleBoxTexture_jj2e7")
+theme_override_styles/normal = SubResource("StyleBoxTexture_o8deo")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_0bywl")
+theme_override_styles/hover = SubResource("StyleBoxTexture_uni6w")
 
 [node name="Label" type="Label" parent="Task4_py" unique_id=12101626]
 layout_mode = 0
@@ -185,7 +249,9 @@ offset_left = 78.8889
 offset_top = 346.66672
 offset_right = 194.8889
 offset_bottom = 447.66672
-theme_override_styles/normal = SubResource("StyleBoxTexture_jj2e7")
+theme_override_styles/normal = SubResource("StyleBoxTexture_p1shr")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_kmvwh")
+theme_override_styles/hover = SubResource("StyleBoxTexture_3bxt5")
 
 [node name="Label" type="Label" parent="ToDolist" unique_id=678795271]
 layout_mode = 0
@@ -199,5 +265,8 @@ horizontal_alignment = 1
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]
 [connection signal="pressed" from="window/fullWind" to="." method="_on_full_wind_pressed"]
+[connection signal="pressed" from="Task1" to="." method="_on_task_1_pressed"]
+[connection signal="pressed" from="Task2" to="." method="_on_task_2_pressed"]
+[connection signal="pressed" from="task3" to="." method="_on_task_3_pressed"]
 [connection signal="pressed" from="Task4_py" to="." method="_on_task_4_py_pressed"]
 [connection signal="pressed" from="ToDolist" to="." method="_on_to_dolist_pressed"]
