@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="5_71myc"]
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="6_agnlu"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="7_hqyu8"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="9_s0t34"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s0t34"]
 bg_color = Color(0.7398534, 0.5684773, 0.26716322, 1)
@@ -42,20 +43,26 @@ texture = ExtResource("6_agnlu")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
 texture = ExtResource("7_hqyu8")
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_35h2d")
+drag_area = NodePath("window")
 
 [node name="BodyText" type="RichTextLabel" parent="." unique_id=25780657]
 offset_left = 116.66667
 offset_top = 101.111115
 offset_right = 922.22235
 offset_bottom = 546.6667
-theme_override_font_sizes/normal_font_size = 25
-theme_override_font_sizes/bold_font_size = 25
-theme_override_font_sizes/bold_italics_font_size = 25
-theme_override_font_sizes/italics_font_size = 25
-theme_override_font_sizes/mono_font_size = 25
+theme_override_fonts/normal_font = ExtResource("9_s0t34")
+theme_override_fonts/bold_font = ExtResource("9_s0t34")
+theme_override_fonts/bold_italics_font = ExtResource("9_s0t34")
+theme_override_fonts/italics_font = ExtResource("9_s0t34")
+theme_override_fonts/mono_font = ExtResource("9_s0t34")
+theme_override_font_sizes/normal_font_size = 45
+theme_override_font_sizes/bold_font_size = 45
+theme_override_font_sizes/bold_italics_font_size = 45
+theme_override_font_sizes/italics_font_size = 45
+theme_override_font_sizes/mono_font_size = 45
 
 [node name="Panel" type="Panel" parent="." unique_id=1994617475]
 offset_right = 1026.6667
@@ -103,18 +110,19 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 metadata/_edit_use_anchors_ = true
 
 [node name="VBoxContainer" type="VBoxContainer" parent="." unique_id=1195767038]
-offset_left = 28.888885
+offset_left = 21.111113
 offset_top = 77.77778
-offset_right = 1012.2223
+offset_right = 1016.6667
 offset_bottom = 553.3334
 
-[node name="TitleLabel" type="Label" parent="." unique_id=992443327]
-offset_left = 14.444443
-offset_top = 8.888889
-offset_right = 378.88892
-offset_bottom = 57.777782
+[node name="TitleLabel" type="Label" parent="." unique_id=2016831904]
+offset_left = 48.888893
+offset_top = 26.666668
+offset_right = 271.1111
+offset_bottom = 75.55556
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("9_s0t34")
+theme_override_font_sizes/font_size = 36
 text = "Mail"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]

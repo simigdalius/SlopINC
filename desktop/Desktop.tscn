@@ -2,6 +2,7 @@
 
 [ext_resource type="Script" uid="uid://ba6qx6mva8cb5" path="res://desktop/desktop.gd" id="1_cy7pi"]
 [ext_resource type="Texture2D" uid="uid://enmghf7p15vu" path="res://assets/2026-12-15-130553-Drawing 46.png" id="1_tt0ff"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="4_jxxix"]
 [ext_resource type="Texture2D" uid="uid://cb1wihpir8xdy" path="res://assets/2026-12-15-160331-Drawing 46 (3).png" id="5_mjk5u"]
 [ext_resource type="Texture2D" uid="uid://1gf1vaj5xdfy" path="res://assets/2026-12-15-161133-Drawing 46 (3).png" id="5_tm5g1"]
 [ext_resource type="Texture2D" uid="uid://cv1pwm4c8qqfj" path="res://assets/2026-12-15-160252-Drawing 46 (3).png" id="6_wf8x4"]
@@ -14,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="12_s7bou"]
 [ext_resource type="Texture2D" uid="uid://cv2py2s55mea1" path="res://assets/2026-12-15-130607-Drawing 47 (2).png" id="13_jxxix"]
 [ext_resource type="Texture2D" uid="uid://bn7rhf133m3hy" path="res://assets/2026-12-17-171412-Drawing 46 (3).png" id="14_s7bou"]
+[ext_resource type="Texture2D" uid="uid://lqignknrmowh" path="res://assets/2026-12-15-160224-Drawing 46 (3).png" id="16_anydr"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_82jbt"]
 texture = ExtResource("1_tt0ff")
@@ -101,7 +103,7 @@ texture = ExtResource("10_cxhhk")
 modulate_color = Color(1, 0.59607846, 0.99215686, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7f4jn"]
-bg_color = Color(0.5049766, 0.58808434, 0.84750587, 1)
+bg_color = Color(0.5058824, 0.5882353, 0.84705883, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4yl6d"]
 texture = ExtResource("13_jxxix")
@@ -124,6 +126,171 @@ texture = ExtResource("14_s7bou")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u1lei"]
 texture = ExtResource("14_s7bou")
 modulate_color = Color(1, 0.38431373, 1, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_x46kd"]
+bg_color = Color(0.5058824, 0.5882353, 0.84705883, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0, 0, 0, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4gesf"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_anydr"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_p37mp"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_cxagb"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_fgy5w"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54ako"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w2sxv"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_moh1c"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_0onyx"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_5m1tq"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4yl6d"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_kxdev"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_54xw0"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_4r72e"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_72pod"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_go5ee"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_iq8ol"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_8emov"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_7rtko"]
+bg_color = Color(0.6, 0.6, 0.6, 0)
+border_width_left = 1
+border_width_top = 1
+border_width_right = 1
+border_width_bottom = 1
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xdd2s"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_ltsi4"]
+bg_color = Color(0.2, 0.23921569, 0.3882353, 0.7058824)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.1764706, 0.19607843, 0.35686275, 1)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_7f4jn"]
+texture = ExtResource("14_s7bou")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0onyx"]
+texture = ExtResource("9_w27xg")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_go5ee"]
+texture = ExtResource("5_mjk5u")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_iq8ol"]
+texture = ExtResource("6_wf8x4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_8emov"]
+texture = ExtResource("8_tm5g1")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_w2sxv"]
+texture = ExtResource("7_wf8x4")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_4r72e"]
+texture = ExtResource("16_anydr")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e10yu"]
+bg_color = Color(0.20542288, 0.25156814, 0.5219409, 1)
 
 [node name="Control" type="Control" unique_id=591574600]
 layout_mode = 3
@@ -171,6 +338,7 @@ layout_mode = 0
 offset_top = 112.0
 offset_right = 128.0
 offset_bottom = 136.0
+theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_font_sizes/font_size = 20
 text = "Mail"
 horizontal_alignment = 1
@@ -198,6 +366,7 @@ offset_left = 8.0
 offset_top = 119.0
 offset_right = 120.0
 offset_bottom = 147.0
+theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_font_sizes/font_size = 20
 text = "Pisces AI"
 horizontal_alignment = 1
@@ -216,6 +385,7 @@ layout_mode = 0
 offset_top = 120.0
 offset_right = 128.0
 offset_bottom = 152.0
+theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_font_sizes/font_size = 20
 text = "Terminal"
 horizontal_alignment = 1
@@ -238,6 +408,7 @@ layout_mode = 0
 offset_top = 120.0
 offset_right = 128.0
 offset_bottom = 143.0
+theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_font_sizes/font_size = 20
 text = "Settings"
 horizontal_alignment = 1
@@ -256,6 +427,7 @@ layout_mode = 0
 offset_top = 120.0
 offset_right = 128.0
 offset_bottom = 148.0
+theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_font_sizes/font_size = 20
 text = "Information"
 horizontal_alignment = 1
@@ -279,9 +451,11 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_fcinx")
 
 [node name="Label" type="Label" parent="ContractDesktopButton" unique_id=438156436]
 layout_mode = 0
-offset_top = 104.0
-offset_right = 128.0
-offset_bottom = 132.0
+offset_left = 1.0
+offset_top = 129.0
+offset_right = 131.0
+offset_bottom = 157.0
+theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_font_sizes/font_size = 20
 text = "Contract.pdf"
 horizontal_alignment = 1
@@ -297,10 +471,11 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_bwdm6")
 
 [node name="Label" type="Label" parent="ZipDesktopButton" unique_id=844695111]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 144.0
-offset_right = 144.0
-offset_bottom = 172.0
+offset_left = -1.0
+offset_top = 117.0
+offset_right = 135.0
+offset_bottom = 145.0
+theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_font_sizes/font_size = 20
 text = "Tasks"
 horizontal_alignment = 1
@@ -337,14 +512,18 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_4yl6d")
 
 [node name="Label" type="Label" parent="EndOfDayPopup" unique_id=471479299]
 layout_mode = 0
-offset_left = 17.0
+offset_left = 5.0
 offset_top = 28.0
-offset_right = 281.0
-offset_bottom = 112.0
+offset_right = 294.0
+offset_bottom = 121.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_font_sizes/font_size = 18
 text = "Work day is over 
-have a nice evening!
-see you tomorow for more tasks"
+have a nice day!
+see you tomorow
+for more tasks"
+horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="EndOfDayPopup" unique_id=945791761]
 layout_mode = 0
@@ -353,6 +532,8 @@ offset_top = 120.0
 offset_right = 224.0
 offset_bottom = 184.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_kxdev")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_54xw0")
 theme_override_styles/hover = SubResource("StyleBoxTexture_moh1c")
@@ -373,6 +554,7 @@ layout_mode = 0
 offset_top = 118.0
 offset_right = 133.0
 offset_bottom = 141.0
+theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_font_sizes/font_size = 20
 text = "Credits"
 horizontal_alignment = 1
@@ -400,13 +582,14 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_4yl6d")
 
 [node name="Label" type="Label" parent="TaskFinished" unique_id=758946111]
 layout_mode = 0
-offset_left = 17.0
-offset_top = 28.0
-offset_right = 281.0
-offset_bottom = 112.0
+offset_left = -11.0
+offset_top = 41.0
+offset_right = 311.0
+offset_bottom = 125.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
 text = "Work day is over 
-You finished all your tasks early!
+You finished all your tasks early
 see you tomorow for more tasks"
 horizontal_alignment = 1
 
@@ -417,6 +600,8 @@ offset_top = 121.0
 offset_right = 283.0
 offset_bottom = 185.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_kxdev")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_54xw0")
 theme_override_styles/hover = SubResource("StyleBoxTexture_moh1c")
@@ -429,11 +614,214 @@ offset_top = 121.0
 offset_right = 140.0
 offset_bottom = 185.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_kxdev")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_54xw0")
 theme_override_styles/hover = SubResource("StyleBoxTexture_moh1c")
 text = "NEXT DAY"
 
+[node name="Windows_pop" type="Panel" parent="." unique_id=959257089]
+layout_mode = 0
+offset_top = 248.0
+offset_right = 352.0
+offset_bottom = 589.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_x46kd")
+
+[node name="inf" type="Button" parent="Windows_pop" unique_id=1939932807]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 59.0
+offset_right = 346.0
+offset_bottom = 102.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_4gesf")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_anydr")
+theme_override_styles/hover = SubResource("StyleBoxFlat_p37mp")
+text = "Information"
+
+[node name="crd" type="Button" parent="Windows_pop" unique_id=2057353854]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 13.0
+offset_right = 346.0
+offset_bottom = 56.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_cxagb")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_fgy5w")
+theme_override_styles/hover = SubResource("StyleBoxFlat_54ako")
+text = "Credits"
+
+[node name="pai" type="Button" parent="Windows_pop" unique_id=1520609830]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 151.0
+offset_right = 346.0
+offset_bottom = 194.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_w2sxv")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_moh1c")
+theme_override_styles/hover = SubResource("StyleBoxFlat_0onyx")
+text = "Pisces AI"
+
+[node name="ml" type="Button" parent="Windows_pop" unique_id=1074513408]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 105.0
+offset_right = 346.0
+offset_bottom = 148.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_5m1tq")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4yl6d")
+theme_override_styles/hover = SubResource("StyleBoxFlat_kxdev")
+text = "Mail"
+
+[node name="Button5" type="Button" parent="Windows_pop" unique_id=2056866765]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 243.0
+offset_right = 346.0
+offset_bottom = 286.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_54xw0")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_4r72e")
+theme_override_styles/hover = SubResource("StyleBoxFlat_72pod")
+text = "Terminal"
+
+[node name="stng" type="Button" parent="Windows_pop" unique_id=109259085]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 197.0
+offset_right = 346.0
+offset_bottom = 240.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_go5ee")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_iq8ol")
+theme_override_styles/hover = SubResource("StyleBoxFlat_8emov")
+text = "Settings"
+
+[node name="Button8" type="Button" parent="Windows_pop" unique_id=215594579]
+layout_mode = 0
+offset_left = 64.0
+offset_top = 289.0
+offset_right = 346.0
+offset_bottom = 332.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_colors/font_pressed_color = Color(0, 0, 0, 1)
+theme_override_colors/font_hover_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_styles/normal = SubResource("StyleBoxFlat_7rtko")
+theme_override_styles/pressed = SubResource("StyleBoxFlat_xdd2s")
+theme_override_styles/hover = SubResource("StyleBoxFlat_ltsi4")
+text = "My MicroSlop"
+
+[node name="Panel" type="Panel" parent="Windows_pop" unique_id=1614671678]
+layout_mode = 0
+offset_left = 72.0
+offset_top = 16.0
+offset_right = 112.0
+offset_bottom = 56.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_7f4jn")
+
+[node name="Panel2" type="Panel" parent="Windows_pop" unique_id=1536911781]
+layout_mode = 0
+offset_left = 74.0
+offset_top = 61.0
+offset_right = 114.0
+offset_bottom = 101.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_0onyx")
+
+[node name="Panel3" type="Panel" parent="Windows_pop" unique_id=1642912055]
+layout_mode = 0
+offset_left = 75.0
+offset_top = 108.0
+offset_right = 115.0
+offset_bottom = 148.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_go5ee")
+
+[node name="Panel4" type="Panel" parent="Windows_pop" unique_id=648274380]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 152.0
+offset_right = 116.0
+offset_bottom = 192.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_iq8ol")
+
+[node name="Panel5" type="Panel" parent="Windows_pop" unique_id=1220330152]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 197.0
+offset_right = 116.0
+offset_bottom = 237.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_8emov")
+
+[node name="Panel6" type="Panel" parent="Windows_pop" unique_id=829519250]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 244.0
+offset_right = 116.0
+offset_bottom = 284.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_w2sxv")
+
+[node name="Panel7" type="Panel" parent="Windows_pop" unique_id=2038142816]
+layout_mode = 0
+offset_left = 76.0
+offset_top = 290.0
+offset_right = 116.0
+offset_bottom = 330.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4r72e")
+
+[node name="Panel8" type="Panel" parent="Windows_pop" unique_id=1491399543]
+layout_mode = 0
+offset_left = 1.0
+offset_top = 3.0
+offset_right = 58.0
+offset_bottom = 338.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_e10yu")
+
+[node name="Label" type="Label" parent="Windows_pop" unique_id=1896849760]
+layout_mode = 0
+offset_left = 5.0
+offset_top = 216.0
+offset_right = 77.0
+offset_bottom = 239.0
+rotation = -1.5707964
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+theme_override_font_sizes/font_size = 20
+text = "SLOP INC"
+
+[node name="Label2" type="Label" parent="Windows_pop" unique_id=281312550]
+layout_mode = 0
+offset_left = 29.0
+offset_top = 329.35364
+offset_right = 347.95364
+offset_bottom = 352.35364
+rotation = -1.5707964
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("4_jxxix")
+text = "Let AI do It, Why bother thinking?"
+horizontal_alignment = 1
+
+[connection signal="pressed" from="windowsButton" to="." method="_on_windows_button_pressed"]
 [connection signal="pressed" from="mail" to="." method="_on_mail_pressed"]
 [connection signal="pressed" from="piscesAI" to="." method="_on_pisces_ai_pressed"]
 [connection signal="pressed" from="Terminal" to="." method="_on_terminal_pressed"]
@@ -444,3 +832,9 @@ text = "NEXT DAY"
 [connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]
 [connection signal="pressed" from="TaskFinished/Button" to="." method="_on_button_pressed"]
 [connection signal="pressed" from="TaskFinished/Button2" to="." method="_on_button_2_pressed"]
+[connection signal="pressed" from="Windows_pop/inf" to="." method="_on_inf_pressed"]
+[connection signal="pressed" from="Windows_pop/crd" to="." method="_on_crd_pressed"]
+[connection signal="pressed" from="Windows_pop/pai" to="." method="_on_pai_pressed"]
+[connection signal="pressed" from="Windows_pop/ml" to="." method="_on_ml_pressed"]
+[connection signal="pressed" from="Windows_pop/Button5" to="." method="_on_button_5_pressed"]
+[connection signal="pressed" from="Windows_pop/stng" to="." method="_on_stng_pressed"]

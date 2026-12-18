@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="10_omlch"]
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="11_6tdkp"]
 [ext_resource type="Script" uid="uid://cba45p48h0vse" path="res://minigame2/character_body_2d.gd" id="12_4k58j"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="16_1ijbb"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsoc5"]
 size = Vector2(27.777779, 588.8889)
@@ -200,9 +201,10 @@ border_width_right = 3
 border_width_bottom = 3
 border_color = Color(0.15081367, 0.14105102, 0.048622876, 1)
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_g8ii2")
+drag_area = NodePath("window")
 
 [node name="Area2D" type="StaticBody2D" parent="." unique_id=1485728764]
 
@@ -473,12 +475,14 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_eaifj")
 
 [node name="Label" type="Label" parent="EndOfDayPopup" unique_id=1985046108]
 layout_mode = 0
-offset_left = 17.0
+offset_left = 3.5555725
 offset_top = 28.0
-offset_right = 281.0
+offset_right = 285.77783
 offset_bottom = 112.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "collect the lost 5 files!
+theme_override_fonts/font = ExtResource("16_1ijbb")
+theme_override_font_sizes/font_size = 20
+text = "Collect the lost 5 files!
 A and D to move
 space to jump"
 horizontal_alignment = 1
@@ -490,19 +494,12 @@ offset_top = 120.0
 offset_right = 224.0
 offset_bottom = 184.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("16_1ijbb")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_lkrgc")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cxub5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qj803")
 text = "OK"
-
-[node name="TitleLabel" type="Label" parent="." unique_id=1868520833]
-offset_left = 14.444443
-offset_top = 8.888889
-offset_right = 378.88892
-offset_bottom = 57.777782
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 32
-text = "Task2"
 
 [node name="Control" type="Control" parent="." unique_id=1547988521]
 layout_mode = 3
@@ -521,14 +518,25 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_l4yi2")
 
 [node name="Label" type="Label" parent="Control/Panel" unique_id=1575782623]
 layout_mode = 0
-offset_left = 5.555542
-offset_right = 302.22226
-offset_bottom = 54.444435
+offset_left = -5.5555706
+offset_right = 295.44443
+offset_bottom = 54.444427
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("16_1ijbb")
+theme_override_font_sizes/font_size = 27
 text = " Files collected 0/5"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1955363668]
+offset_left = 48.888893
+offset_top = 26.666668
+offset_right = 271.1111
+offset_bottom = 75.55556
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("16_1ijbb")
+theme_override_font_sizes/font_size = 36
+text = "Task2"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

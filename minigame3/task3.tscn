@@ -14,6 +14,7 @@
 [ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="10_jhumd"]
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="11_enctv"]
 [ext_resource type="Texture2D" uid="uid://c6grutljoclni" path="res://assets/2026-12-18-020109-Drawing 46 (8).png" id="11_olymt"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="15_3fbtq"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsoc5"]
 size = Vector2(27.777779, 588.8889)
@@ -89,9 +90,10 @@ texture = ExtResource("10_jhumd")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_qj803"]
 texture = ExtResource("11_enctv")
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_42ec6")
+drag_area = NodePath("window")
 
 [node name="Area2D" type="StaticBody2D" parent="." unique_id=1485728764]
 
@@ -164,15 +166,6 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ktjm7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 metadata/_edit_use_anchors_ = true
-
-[node name="TitleLabel" type="Label" parent="." unique_id=1130557447]
-offset_left = 14.444443
-offset_top = 8.888889
-offset_right = 378.88892
-offset_bottom = 57.777782
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 32
-text = "Task3"
 
 [node name="Node2D2" type="Node2D" parent="." unique_id=1433959674]
 position = Vector2(2.2222223, 31.111113)
@@ -372,6 +365,7 @@ offset_left = 5.555542
 offset_right = 538.8889
 offset_bottom = 54.444435
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_3fbtq")
 theme_override_font_sizes/font_size = 30
 text = "Corrupted Files Destroyed 0/10"
 horizontal_alignment = 1
@@ -401,11 +395,13 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_eaifj")
 
 [node name="Label" type="Label" parent="EndOfDayPopup" unique_id=1985046108]
 layout_mode = 0
-offset_left = 17.0
-offset_top = 28.0
+offset_left = 4.4444275
+offset_top = 47.77777
 offset_right = 281.0
-offset_bottom = 112.0
+offset_bottom = 100.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_3fbtq")
+theme_override_font_sizes/font_size = 20
 text = "Destroy 10 corrupted files!
 hover and L.click"
 horizontal_alignment = 1
@@ -417,10 +413,22 @@ offset_top = 120.0
 offset_right = 224.0
 offset_bottom = 184.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("15_3fbtq")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_lkrgc")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cxub5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qj803")
 text = "OK"
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1518283978]
+offset_left = 48.888893
+offset_top = 26.666668
+offset_right = 271.1111
+offset_bottom = 75.55556
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("15_3fbtq")
+theme_override_font_sizes/font_size = 36
+text = "Task3"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

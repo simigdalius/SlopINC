@@ -19,6 +19,7 @@
 [ext_resource type="Texture2D" uid="uid://e331aodlkixp" path="res://assets/21318f6b-f62a-45d5-b1d4-2a2f37cc4883.png" id="17_prsd6"]
 [ext_resource type="Script" uid="uid://8y2ix170wfoo" path="res://minigame1/mail_projectile.gd" id="18_eaifj"]
 [ext_resource type="Texture2D" uid="uid://db6mkokjnh0ir" path="res://assets/2026-12-15-130643-Drawing 48 (4).png" id="19_lkrgc"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="20_lkrgc"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_10l2c"]
 size = Vector2(1113.3334, 42.222214)
@@ -164,9 +165,10 @@ border_color = Color(0.015707951, 0.35534525, 0.6143997, 1)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_cxub5"]
 size = Vector2(121.11112, 129.44446)
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_eomm7")
+drag_area = NodePath("window")
 
 [node name="Area2D" type="StaticBody2D" parent="." unique_id=1485728764]
 
@@ -348,11 +350,13 @@ theme_override_styles/panel = SubResource("StyleBoxTexture_eaifj")
 
 [node name="Label" type="Label" parent="EndOfDayPopup" unique_id=1985046108]
 layout_mode = 0
-offset_left = 17.0
+offset_left = 3.5555725
 offset_top = 28.0
-offset_right = 281.0
+offset_right = 286.88892
 offset_bottom = 112.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("20_lkrgc")
+theme_override_font_sizes/font_size = 20
 text = "Deliver 10 mails!
 A and D to move
 space to shoot"
@@ -365,6 +369,8 @@ offset_top = 120.0
 offset_right = 224.0
 offset_bottom = 184.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("20_lkrgc")
+theme_override_font_sizes/font_size = 20
 theme_override_styles/normal = SubResource("StyleBoxTexture_lkrgc")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cxub5")
 theme_override_styles/hover = SubResource("StyleBoxTexture_qj803")
@@ -389,6 +395,7 @@ layout_mode = 0
 offset_right = 331.1111
 offset_bottom = 54.444435
 theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_fonts/font = ExtResource("20_lkrgc")
 theme_override_font_sizes/font_size = 30
 text = "Mails Delivered 0/10"
 horizontal_alignment = 1
@@ -409,13 +416,14 @@ shape = SubResource("RectangleShape2D_cxub5")
 [node name="Timer" type="Timer" parent="MailProjectile" unique_id=782552209]
 wait_time = 0.5
 
-[node name="TitleLabel" type="Label" parent="." unique_id=741119661]
-offset_left = 14.444443
-offset_top = 8.888889
-offset_right = 378.88892
-offset_bottom = 57.777782
+[node name="TitleLabel" type="Label" parent="." unique_id=1828094887]
+offset_left = 48.888893
+offset_top = 26.666668
+offset_right = 271.1111
+offset_bottom = 75.55556
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("20_lkrgc")
+theme_override_font_sizes/font_size = 36
 text = "Task1"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]

@@ -10,6 +10,7 @@
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="8_lyc2q"]
 [ext_resource type="Texture2D" uid="uid://ibuwp14rctgq" path="res://assets/2026-12-15-160648-Drawing 46 (3) (1).png" id="9_u3q3g"]
 [ext_resource type="Texture2D" uid="uid://dqt75ivuuceog" path="res://assets/2026-12-15-160414-Drawing 46 (3).png" id="10_po46v"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="11_u3q3g"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_hkmor"]
 bg_color = Color(0.31163597, 0.29971325, 0.4509558, 1)
@@ -77,9 +78,10 @@ modulate_color = Color(1, 0.38431373, 1, 1)
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e3qp0"]
 bg_color = Color(0.05696433, 0.26677877, 0.26677886, 1)
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_u3q3g")
+drag_area = NodePath("window/window2")
 
 [node name="Panel" type="Panel" parent="." unique_id=597506057]
 offset_right = 1022.2223
@@ -155,6 +157,7 @@ layout_mode = 0
 offset_top = 133.33334
 offset_right = 142.22223
 offset_bottom = 161.33334
+theme_override_fonts/font = ExtResource("11_u3q3g")
 theme_override_font_sizes/font_size = 20
 text = "Info"
 horizontal_alignment = 1
@@ -173,6 +176,7 @@ layout_mode = 0
 offset_top = 142.22223
 offset_right = 142.22223
 offset_bottom = 177.77777
+theme_override_fonts/font = ExtResource("11_u3q3g")
 theme_override_font_sizes/font_size = 20
 text = "HelpTask4.txt"
 horizontal_alignment = 1
@@ -192,18 +196,10 @@ offset_left = -17.777796
 offset_top = 142.22223
 offset_right = 155.2222
 offset_bottom = 201.22223
+theme_override_fonts/font = ExtResource("11_u3q3g")
 theme_override_font_sizes/font_size = 20
 text = "HelpTask1_2_3.txt
 "
-
-[node name="TitleLabel" type="Label" parent="." unique_id=1720975210]
-offset_left = 14.444443
-offset_top = 8.888889
-offset_right = 378.88892
-offset_bottom = 57.777782
-theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 32
-text = "Information"
 
 [node name="Panel2" type="Panel" parent="." unique_id=1558087993]
 offset_left = 18.88889
@@ -217,6 +213,7 @@ layout_mode = 0
 offset_left = 58.88889
 offset_right = 505.55557
 offset_bottom = 38.888893
+theme_override_fonts/font = ExtResource("11_u3q3g")
 theme_override_font_sizes/font_size = 25
 text = "C:\\Users\\Jammer\\Desktop\\Information"
 vertical_alignment = 1
@@ -225,6 +222,16 @@ vertical_alignment = 1
 layout_mode = 0
 offset_right = 40.0
 offset_bottom = 40.0
+
+[node name="TitleLabel" type="Label" parent="." unique_id=1163172796]
+offset_left = 48.888893
+offset_top = 26.666668
+offset_right = 271.1111
+offset_bottom = 75.55556
+theme_override_constants/outline_size = 3
+theme_override_fonts/font = ExtResource("11_u3q3g")
+theme_override_font_sizes/font_size = 36
+text = "Information"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dr2mcq0txf72n" path="res://assets/2026-12-15-130828-Drawing 47 (3).png" id="6_otng8"]
 [ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="7_hdi3e"]
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="8_p6fun"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="9_5q52r"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="9_dkjn2"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_w27xg"]
@@ -42,9 +43,10 @@ texture = ExtResource("8_p6fun")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
 texture = ExtResource("9_dkjn2")
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_g1ytm")
+drag_area = NodePath("window")
 
 [node name="background" type="Panel" parent="." unique_id=334510237]
 offset_right = 1152.0
@@ -116,6 +118,7 @@ size_flags_horizontal = 3
 layout_mode = 2
 size_flags_horizontal = 3
 mouse_filter = 1
+theme_override_fonts/font = ExtResource("9_5q52r")
 theme_override_font_sizes/font_size = 24
 
 [node name="InputRow" type="HBoxContainer" parent="ScrollContainer/VBoxContainer" unique_id=1951521058]
@@ -123,12 +126,14 @@ layout_mode = 2
 
 [node name="PromptLabel" type="Label" parent="ScrollContainer/VBoxContainer/InputRow" unique_id=394915917]
 layout_mode = 2
+theme_override_fonts/font = ExtResource("9_5q52r")
 theme_override_font_sizes/font_size = 24
 text = "C:\\Users\\Jammer"
 
 [node name="CommandInput" type="LineEdit" parent="ScrollContainer/VBoxContainer/InputRow" unique_id=1059702992]
 layout_mode = 2
 size_flags_horizontal = 3
+theme_override_fonts/font = ExtResource("9_5q52r")
 theme_override_font_sizes/font_size = 24
 flat = true
 

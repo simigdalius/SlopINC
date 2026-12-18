@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="7_57oi1"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="8_yd3e2"]
 [ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="9_hqe0u"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="9_q6gci"]
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="10_n6fe8"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_evi6t"]
@@ -53,9 +54,10 @@ texture = ExtResource("9_hqe0u")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_tstw3"]
 texture = ExtResource("10_n6fe8")
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_x3nm4")
+drag_area = NodePath("window")
 
 [node name="background" type="Panel" parent="." unique_id=334510237]
 offset_right = 1152.0
@@ -110,7 +112,8 @@ offset_top = 408.8889
 offset_right = 687.77783
 offset_bottom = 542.22217
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 25
+theme_override_fonts/font = ExtResource("9_q6gci")
+theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_eauhd")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_tl5yy")
 theme_override_styles/hover = SubResource("StyleBoxTexture_tstw3")
@@ -120,7 +123,8 @@ text = "QUIT"
 offset_left = 41.11111
 offset_top = 193.33334
 offset_right = 1008.8889
-offset_bottom = 496.6667
+offset_bottom = 391.11115
+theme_override_fonts/font = ExtResource("9_q6gci")
 theme_override_font_sizes/font_size = 30
 text = "You refused to give SlopInc what they wanted. 
 You and the few others like you are the real revolution. 
@@ -133,6 +137,7 @@ offset_left = 196.66666
 offset_top = 98.88889
 offset_right = 857.77783
 offset_bottom = 195.55557
+theme_override_fonts/font = ExtResource("9_q6gci")
 theme_override_font_sizes/font_size = 45
 text = "THANKS FOR PLAYING!"
 horizontal_alignment = 1

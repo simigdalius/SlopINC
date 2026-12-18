@@ -24,6 +24,7 @@ var active_terminal_window = null
 var active_pisces_ai_window = null
 var active_settings_window = null
 var is_zip_extracted: bool = false
+var windows : bool =false
 var zip_context_menu: PopupMenu
 var active_minigame1_window = null
 var active_task2_window = null
@@ -43,6 +44,8 @@ var early_popup_shown: bool = false
 const TOTAL_TASKS: int = 4
 
 func _ready() -> void:
+	$Windows_pop.hide()
+	windows = false
 	taskbar_btn_1.hide()
 	taskbar_btn_2.hide()
 	
@@ -63,7 +66,6 @@ func _ready() -> void:
 	next_day_btn.pressed.connect(_on_next_day_pressed)
 	early_finish_popup.hide()
 	GameManager.task_completed.connect(_on_task_completed)
-	# Αν δεν ξεκίνησε από το MainMenu (π.χ. αν έτρεξες κατευθείαν το Desktop.tscn για test)
 	if not GameManager.is_day_active:
 		GameManager.start_new_day()
 
@@ -304,3 +306,41 @@ func _on_button_2_pressed() -> void:
 	GameManager.advance_to_next_day()
 	# Κάλεσε και το scene change / main menu που έχεις στο κανονικό EndOfDayPopup!
 	get_tree().change_scene_to_file("res://desktop/mainmenu.tscn") # <-- βάλε το σωστό path αν χρειάζεται
+
+
+func _on_windows_button_pressed() -> void:
+	if windows==false:
+		$Windows_pop.show()
+		windows=true
+	else:
+		$Windows_pop.hide()
+		windows=false
+	
+
+
+func _on_crd_pressed() -> void:
+	active_credits_window = open_or_restore(CREDITS, active_credits_window, null)
+
+
+func _on_inf_pressed() -> void:
+	active_window_2 = open_or_restore(WINDOW_2_SCENE, active_window_2, taskbar_btn_2)
+	
+
+
+func _on_pai_pressed() -> void:
+	active_pisces_ai_window = open_or_restore(PISCESAI, active_pisces_ai_window, null)
+
+
+
+func _on_ml_pressed() -> void:
+	active_window_3 = open_or_restore(WINDOW_3_SCENE, active_window_3, null)
+
+
+
+func _on_button_5_pressed() -> void:
+	active_terminal_window = open_or_restore(TERMINAL, active_terminal_window, null)
+
+
+
+func _on_stng_pressed() -> void:
+	active_settings_window = open_or_restore(Settings, active_settings_window, null)

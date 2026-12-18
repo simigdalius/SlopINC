@@ -8,6 +8,7 @@
 [ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="6_0i0v2"]
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="7_f02pn"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="8_lfo08"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="9_8cnp7"]
 [ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="9_38tgt"]
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="10_8cnp7"]
 
@@ -53,9 +54,10 @@ texture = ExtResource("9_38tgt")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_0i0v2"]
 texture = ExtResource("10_8cnp7")
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_rt0pl")
+drag_area = NodePath("window")
 
 [node name="background" type="Panel" parent="." unique_id=334510237]
 offset_right = 1152.0
@@ -105,38 +107,42 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 metadata/_edit_use_anchors_ = true
 
 [node name="Label" type="Label" parent="." unique_id=483093236]
-offset_left = 17.777779
-offset_top = 71.111115
-offset_right = 1013.3334
-offset_bottom = 382.22223
+offset_left = -21.11111
+offset_top = 70.0
+offset_right = 1058.8889
+offset_bottom = 385.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 40
+theme_override_fonts/font = ExtResource("9_8cnp7")
+theme_override_font_sizes/font_size = 45
 text = "CONTRACT
-To keep working here, you must sign this contract.
-
+To keep working here
+ you must sign this contract.
 Terms of Agreement:
-You agree to use Pisces AI for every single task."
+You agree to use Pisces AI
+ for every single task."
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="." unique_id=1508708177]
-offset_left = 88.88889
-offset_top = 382.22223
-offset_right = 438.88892
-offset_bottom = 515.55554
+offset_left = 90.00001
+offset_top = 401.1111
+offset_right = 440.00003
+offset_bottom = 534.44446
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 25
+theme_override_fonts/font = ExtResource("9_8cnp7")
+theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_8cnp7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_trwq2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0i0v2")
 text = "ACCEPT"
 
 [node name="Button2" type="Button" parent="." unique_id=1262123887]
-offset_left = 577.7778
-offset_top = 382.22223
-offset_right = 927.7778
-offset_bottom = 515.5556
+offset_left = 578.88885
+offset_top = 401.1111
+offset_right = 928.88885
+offset_bottom = 534.44446
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-theme_override_font_sizes/font_size = 25
+theme_override_fonts/font = ExtResource("9_8cnp7")
+theme_override_font_sizes/font_size = 40
 theme_override_styles/normal = SubResource("StyleBoxTexture_8cnp7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_trwq2")
 theme_override_styles/hover = SubResource("StyleBoxTexture_0i0v2")

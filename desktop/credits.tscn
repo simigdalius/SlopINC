@@ -9,6 +9,7 @@
 [ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="7_h0d4c"]
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="8_dpxmk"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="9_6tfcd"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="10_hdryg"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_3ohm5"]
 texture = ExtResource("2_hdryg")
@@ -46,9 +47,10 @@ texture = ExtResource("9_6tfcd")
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_s7bou"]
 bg_color = Color(0.40430394, 0.122534715, 0.3152759, 1)
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_6caun")
+drag_area = NodePath("window")
 
 [node name="background" type="Panel" parent="." unique_id=334510237]
 offset_right = 1152.0
@@ -98,32 +100,35 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 metadata/_edit_use_anchors_ = true
 
 [node name="TitleLabel" type="Label" parent="." unique_id=261577463]
-offset_left = 14.444443
-offset_top = 8.888889
-offset_right = 378.88892
-offset_bottom = 57.777782
+offset_left = 48.888893
+offset_top = 26.666668
+offset_right = 271.1111
+offset_bottom = 75.55556
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 32
+theme_override_fonts/font = ExtResource("10_hdryg")
+theme_override_font_sizes/font_size = 36
 text = "Credits"
 
 [node name="Panel" type="Panel" parent="." unique_id=57848824]
 offset_left = 44.444447
-offset_top = 101.111115
+offset_top = 91.111115
 offset_right = 995.55566
 offset_bottom = 443.33334
 theme_override_styles/panel = SubResource("StyleBoxFlat_s7bou")
 
 [node name="Label" type="Label" parent="." unique_id=427105341]
-offset_left = 40.000004
-offset_top = 101.111115
-offset_right = 993.3334
-offset_bottom = 446.1111
+offset_left = 43.333313
+offset_top = 120.0
+offset_right = 996.6667
+offset_bottom = 497.44446
+theme_override_fonts/font = ExtResource("10_hdryg")
 theme_override_font_sizes/font_size = 40
-text = "Code/Artwork/Game	Design/ writing
+text = "Code/ Artwork/ Game	 Design/  Writing
 simigdalius
 Music
 mariakon261
 SFX
+SFX - Shapeforms Audio
 "
 horizontal_alignment = 1
 
@@ -138,9 +143,10 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_s7bou")
 layout_mode = 0
 offset_right = 952.2222
 offset_bottom = 96.66669
+theme_override_fonts/font = ExtResource("10_hdryg")
 theme_override_font_sizes/font_size = 25
 text = "Tools Used
-game engine:godot 4.8 artwork:pixelbrush"
+game engine: godot 4.8  |  Artwork : pixelbrush  |  Music: Beepbox"
 horizontal_alignment = 1
 vertical_alignment = 1
 

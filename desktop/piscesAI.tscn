@@ -7,6 +7,7 @@
 [ext_resource type="Texture2D" uid="uid://dr2mcq0txf72n" path="res://assets/2026-12-15-130828-Drawing 47 (3).png" id="6_2yo7r"]
 [ext_resource type="Texture2D" uid="uid://dknv46shk67ie" path="res://assets/2026-12-15-130816-Drawing 47 (6).png" id="7_1f3ed"]
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="8_w7spe"]
+[ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="9_7wv7m"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="9_sv76x"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_evi6t"]
@@ -42,9 +43,10 @@ texture = ExtResource("8_w7spe")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
 texture = ExtResource("9_sv76x")
 
-[node name="Node2D" type="Node2D" unique_id=1873396312]
+[node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_8uc5x")
+drag_area = NodePath("window")
 
 [node name="background" type="Panel" parent="." unique_id=334510237]
 offset_right = 1152.0
@@ -98,23 +100,25 @@ offset_left = 161.11111
 offset_top = 97.77779
 offset_right = 910.0
 offset_bottom = 164.44446
-theme_override_font_sizes/font_size = 30
+theme_override_fonts/font = ExtResource("9_7wv7m")
+theme_override_font_sizes/font_size = 35
 horizontal_alignment = 1
 
 [node name="TasksButtonsBox" type="HBoxContainer" parent="." unique_id=227669806]
-offset_left = 114.44444
-offset_top = 488.88895
-offset_right = 154.44444
-offset_bottom = 528.889
+offset_left = 355.55554
+offset_top = 480.0
+offset_right = 395.55554
+offset_bottom = 520.0
 
-[node name="TitleLabel" type="Label" parent="." unique_id=1565120052]
-offset_left = 14.444443
-offset_top = 8.888889
-offset_right = 378.88892
-offset_bottom = 57.777782
+[node name="TitleLabel" type="Label" parent="." unique_id=235092147]
+offset_left = 48.888893
+offset_top = 26.666668
+offset_right = 271.1111
+offset_bottom = 75.55556
 theme_override_constants/outline_size = 3
-theme_override_font_sizes/font_size = 32
-text = "PISCES AI"
+theme_override_fonts/font = ExtResource("9_7wv7m")
+theme_override_font_sizes/font_size = 36
+text = "Pisces AI"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]
