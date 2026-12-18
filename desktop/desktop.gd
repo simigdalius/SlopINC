@@ -12,6 +12,7 @@ const Settings = preload("res://desktop/settings.tscn")
 const MINIGAME1 = preload("res://minigame1/minigame1.tscn")
 const TASK2 = preload("res://minigame2/task2.tscn")
 const TASK3 = preload("res://minigame3/task3.tscn")
+const CREDITS = preload("res://desktop/credits.tscn")
 
 # --- ΕΝΕΡΓΑ ΠΑΡΑΘΥΡΑ ---
 var active_window_2 = null
@@ -27,6 +28,7 @@ var zip_context_menu: PopupMenu
 var active_minigame1_window = null
 var active_task2_window = null
 var active_task3_window = null
+var active_credits_window = null
 # --- NODES ΤΟΥ DESKTOP ---
 @onready var zip_desktop_btn = $ZipDesktopButton
 @onready var contract_desktop_btn = $ContractDesktopButton
@@ -36,7 +38,9 @@ var active_task3_window = null
 @onready var clock_label: Label = $ClockLabel
 @onready var end_of_day_popup: Control = $EndOfDayPopup
 @onready var next_day_btn: Button = $EndOfDayPopup/Button
-
+@onready var early_finish_popup: Control = $TaskFinished # Βάλε το ακριβές όνομα του node σου!
+var early_popup_shown: bool = false
+const TOTAL_TASKS: int = 4
 
 func _ready() -> void:
 	taskbar_btn_1.hide()
@@ -57,7 +61,8 @@ func _ready() -> void:
 	_on_mail_notification_updated(GameManager.get_unread_count())
 	end_of_day_popup.hide()
 	next_day_btn.pressed.connect(_on_next_day_pressed)
-	
+	early_finish_popup.hide()
+	GameManager.task_completed.connect(_on_task_completed)
 	# Αν δεν ξεκίνησε από το MainMenu (π.χ. αν έτρεξες κατευθείαν το Desktop.tscn για test)
 	if not GameManager.is_day_active:
 		GameManager.start_new_day()
@@ -278,3 +283,24 @@ func trigger_end_of_work_day() -> void:
 func _on_next_day_pressed() -> void:
 	GameManager.advance_to_next_day() # Ανεβάζει το current_day (1 -> 2) και μηδενίζει τα tasks
 	get_tree().change_scene_to_file("res://desktop/mainmenu.tscn") # Βάλε το path του MainMenu.tscn
+
+
+func _on_credits_pressed() -> void:
+	active_credits_window = open_or_restore(CREDITS, active_credits_window, null)
+
+func _on_task_completed(_task_id: int) -> void:
+	# Ελέγχει αν τελείωσαν ΟΛΑ τα tasks και δεν έχει εμφανιστεί ήδη το pop-up σήμερα
+	if GameManager.completed_tasks_today.size() >= TOTAL_TASKS and not early_popup_shown:
+		early_popup_shown = true
+		early_finish_popup.show()
+
+
+func _on_button_pressed() -> void:
+	early_finish_popup.hide()
+
+func _on_button_2_pressed() -> void:
+	early_finish_popup.hide()
+	early_popup_shown = false # Reset για την επόμενη μέρα!
+	GameManager.advance_to_next_day()
+	# Κάλεσε και το scene change / main menu που έχεις στο κανονικό EndOfDayPopup!
+	get_tree().change_scene_to_file("res://desktop/mainmenu.tscn") # <-- βάλε το σωστό path αν χρειάζεται

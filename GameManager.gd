@@ -10,13 +10,13 @@ const WORK_DAY_DURATION: float = 480.0
 var inbox_mails: Array[Dictionary] = []
 var used_ai_today: bool = false
 var completed_tasks_today: Array[int] = []
-var has_extracted_zip_today: bool = false # Γίνεται true μόλις κατέβει / ξεζιπαριστεί το .zip!
+var has_extracted_zip_today: bool = false 
 var all_game_mails = {
 	1: {
 	"id": "day1_welcome",
 	"sender": "Slop@Corp.com",
 	"subject": "Day 1: Welcome to the Family!",
-	"body": "Welcome to the team! You picked a great day to start—we just launched Pisces AI, your new mandatory productivity companion designed to help you crush your tasks on time. Speaking of tasks, your assignments for today are attached in the zip file. Download them and finish everything before 5:00 PM. The clock is ticking, so hurry!",
+	"body": "Welcome to the team! You picked a great day to start, we just launched Pisces AI, your new mandatory productivity companion designed to help you crush your tasks on time. Speaking of tasks, your assignments for today are attached in the zip file. Download them and finish everything before 5:00 PM. The clock is ticking, so hurry!",
 	"attachment": "zip",
 	"is_read": false
 },
@@ -62,7 +62,7 @@ var all_game_mails = {
 		"id": "day3_congrats_no_ai",
 		"sender": "Slop@Corp.com",
 		"subject": "Day 3: Congratulations, but...",
-		"body": "You finished all your tasks right on time—great job! However, we noticed that you did it without using our Pisces AI. We wonder how much more productive you could become by using it—it will help you become a truly valuable member. Here is the zip file for today's tasks.",
+		"body": "You finished all your tasks right on time great job! However, we noticed that you did it without using our Pisces AI. We wonder how much more productive you could become by using it—it will help you become a truly valuable member. Here is the zip file for today's tasks.",
 		"attachment": "zip",
 		"is_read": false
 	},
@@ -71,7 +71,7 @@ var all_game_mails = {
 		"id": "day3_congrats_ai",
 		"sender": "Slop@Corp.com",
 		"subject": "Day 3: Congratulations!",
-		"body": "You finished all your tasks right on time—great job! We also see that you're using our Pisces AI. Thanks for all your focus. Here is the zip file for today's tasks.",
+		"body": "You finished all your tasks right on time great job! We also see that you're using our Pisces AI. Thanks for all your focus. Here is the zip file for today's tasks.",
 		"attachment": "zip",
 		"is_read": false
 	},
@@ -90,7 +90,7 @@ var all_game_mails = {
 		"id": "day4_congrats_no_ai",
 		"sender": "Slop@Corp.com",
 		"subject": "Day 4: Congratulations, but...",
-		"body": "You finished all your tasks right on time—great job! However, we noticed that you still refuse to use our Pisces AI. Because of this, today is your last day here unless you agree to adopt it. Download the contract and either accept or refuse it.",
+		"body": "You finished all your tasks right on time great job! However, we noticed that you still refuse to use our Pisces AI. Because of this, today is your last day here unless you agree to adopt it. Download the contract and either accept or refuse it.",
 		"attachment": "contract",
 		"is_read": false
 	},
@@ -99,7 +99,7 @@ var all_game_mails = {
 		"id": "day4_congrats_ai",
 		"sender": "Slop@Corp.com",
 		"subject": "Day 4: Congratulations & Promotion!",
-		"body": "You finished all your tasks right on time—great job! We see that you're embracing our Pisces AI, and we thank you for all your focus. Enjoy your promotion! Download the contract and either accept or refuse it.",
+		"body": "You finished all your tasks right on time, great job! We thank you for all your focus. Enjoy your promotion! Download the contract and either accept or refuse it.",
 		"attachment": "contract",
 		"is_read": false
 	}

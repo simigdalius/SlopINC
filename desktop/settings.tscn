@@ -1,5 +1,6 @@
 [gd_scene format=3 uid="uid://v485qdbltsfk"]
 
+[ext_resource type="Script" uid="uid://d0d7yatgq6nvg" path="res://desktop/settings.gd" id="1_q4tag"]
 [ext_resource type="Texture2D" uid="uid://p3fvy2lig6e7" path="res://assets/2026-12-15-130617-Drawing 48 (5).png" id="2_mwt7y"]
 [ext_resource type="Texture2D" uid="uid://dy0o8iao46ukr" path="res://assets/2026-12-15-130601-Drawing 47.png" id="3_6g55v"]
 [ext_resource type="Texture2D" uid="uid://c3mt357s14bqf" path="res://assets/2026-12-15-130841-Drawing 47 (5).png" id="4_u1lei"]
@@ -44,6 +45,7 @@ texture = ExtResource("9_i7doj")
 
 [node name="Node2D" type="Node2D" unique_id=1873396312]
 scale = Vector2(0.9, 0.9)
+script = ExtResource("1_q4tag")
 
 [node name="background" type="Panel" parent="." unique_id=334510237]
 offset_right = 1152.0
@@ -91,6 +93,15 @@ theme_override_styles/normal = SubResource("StyleBoxTexture_ktjm7")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 metadata/_edit_use_anchors_ = true
+
+[node name="TitleLabel" type="Label" parent="." unique_id=261577463]
+offset_left = 14.444443
+offset_top = 8.888889
+offset_right = 378.88892
+offset_bottom = 57.777782
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "Settings"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

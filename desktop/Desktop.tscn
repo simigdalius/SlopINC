@@ -13,6 +13,7 @@
 [ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="11_yd5xb"]
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="12_s7bou"]
 [ext_resource type="Texture2D" uid="uid://cv2py2s55mea1" path="res://assets/2026-12-15-130607-Drawing 47 (2).png" id="13_jxxix"]
+[ext_resource type="Texture2D" uid="uid://bn7rhf133m3hy" path="res://assets/2026-12-17-171412-Drawing 46 (3).png" id="14_s7bou"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_82jbt"]
 texture = ExtResource("1_tt0ff")
@@ -114,6 +115,16 @@ texture = ExtResource("11_yd5xb")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_moh1c"]
 texture = ExtResource("12_s7bou")
 
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_mwt7y"]
+texture = ExtResource("14_s7bou")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_6g55v"]
+texture = ExtResource("14_s7bou")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_u1lei"]
+texture = ExtResource("14_s7bou")
+modulate_color = Color(1, 0.38431373, 1, 1)
+
 [node name="Control" type="Control" unique_id=591574600]
 layout_mode = 3
 anchors_preset = 15
@@ -214,10 +225,10 @@ layout_mode = 1
 anchors_preset = -1
 anchor_right = 0.022000002
 anchor_bottom = 0.055000003
-offset_left = 24.0
-offset_top = 297.0
-offset_right = 126.656
-offset_bottom = 389.36
+offset_left = 195.0
+offset_top = 300.0
+offset_right = 297.656
+offset_bottom = 392.36
 theme_override_styles/normal = SubResource("StyleBoxTexture_hkmor")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_yd5xb")
 theme_override_styles/hover = SubResource("StyleBoxTexture_s7bou")
@@ -268,10 +279,9 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_fcinx")
 
 [node name="Label" type="Label" parent="ContractDesktopButton" unique_id=438156436]
 layout_mode = 0
-offset_left = 8.0
-offset_top = 128.0
-offset_right = 136.0
-offset_bottom = 156.0
+offset_top = 104.0
+offset_right = 128.0
+offset_bottom = 132.0
 theme_override_font_sizes/font_size = 20
 text = "Contract.pdf"
 horizontal_alignment = 1
@@ -288,9 +298,9 @@ theme_override_styles/hover = SubResource("StyleBoxTexture_bwdm6")
 [node name="Label" type="Label" parent="ZipDesktopButton" unique_id=844695111]
 layout_mode = 0
 offset_left = 8.0
-offset_top = 136.0
-offset_right = 136.0
-offset_bottom = 164.0
+offset_top = 144.0
+offset_right = 144.0
+offset_bottom = 172.0
 theme_override_font_sizes/font_size = 20
 text = "Tasks"
 horizontal_alignment = 1
@@ -321,7 +331,7 @@ theme_override_styles/panel = SubResource("StyleBoxFlat_7f4jn")
 layout_mode = 0
 offset_left = -10.0
 offset_top = -4.0
-offset_right = 316.0
+offset_right = 325.0
 offset_bottom = 200.0
 theme_override_styles/panel = SubResource("StyleBoxTexture_4yl6d")
 
@@ -348,6 +358,82 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_54xw0")
 theme_override_styles/hover = SubResource("StyleBoxTexture_moh1c")
 text = "NEXT DAY"
 
+[node name="credits" type="Button" parent="." unique_id=544415497]
+layout_mode = 0
+offset_left = 20.0
+offset_top = 304.0
+offset_right = 148.0
+offset_bottom = 432.0
+theme_override_styles/normal = SubResource("StyleBoxTexture_mwt7y")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_6g55v")
+theme_override_styles/hover = SubResource("StyleBoxTexture_u1lei")
+
+[node name="Label" type="Label" parent="credits" unique_id=66902484]
+layout_mode = 0
+offset_top = 118.0
+offset_right = 133.0
+offset_bottom = 141.0
+theme_override_font_sizes/font_size = 20
+text = "Credits"
+horizontal_alignment = 1
+
+[node name="TaskFinished" type="Control" parent="." unique_id=1227514219]
+anchors_preset = 0
+offset_left = 392.0
+offset_top = 232.0
+offset_right = 694.0
+offset_bottom = 429.0
+
+[node name="Panel2" type="Panel" parent="TaskFinished" unique_id=961571676]
+layout_mode = 0
+offset_right = 297.0
+offset_bottom = 194.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_7f4jn")
+
+[node name="Panel" type="Panel" parent="TaskFinished" unique_id=909081105]
+layout_mode = 0
+offset_left = -10.0
+offset_top = -4.0
+offset_right = 325.0
+offset_bottom = 200.0
+theme_override_styles/panel = SubResource("StyleBoxTexture_4yl6d")
+
+[node name="Label" type="Label" parent="TaskFinished" unique_id=758946111]
+layout_mode = 0
+offset_left = 17.0
+offset_top = 28.0
+offset_right = 281.0
+offset_bottom = 112.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+text = "Work day is over 
+You finished all your tasks early!
+see you tomorow for more tasks"
+horizontal_alignment = 1
+
+[node name="Button" type="Button" parent="TaskFinished" unique_id=1911005785]
+layout_mode = 0
+offset_left = 159.0
+offset_top = 121.0
+offset_right = 283.0
+offset_bottom = 185.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_kxdev")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_54xw0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_moh1c")
+text = "STAY"
+
+[node name="Button2" type="Button" parent="TaskFinished" unique_id=257576596]
+layout_mode = 0
+offset_left = 16.0
+offset_top = 121.0
+offset_right = 140.0
+offset_bottom = 185.0
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_styles/normal = SubResource("StyleBoxTexture_kxdev")
+theme_override_styles/pressed = SubResource("StyleBoxTexture_54xw0")
+theme_override_styles/hover = SubResource("StyleBoxTexture_moh1c")
+text = "NEXT DAY"
+
 [connection signal="pressed" from="mail" to="." method="_on_mail_pressed"]
 [connection signal="pressed" from="piscesAI" to="." method="_on_pisces_ai_pressed"]
 [connection signal="pressed" from="Terminal" to="." method="_on_terminal_pressed"]
@@ -355,3 +441,6 @@ text = "NEXT DAY"
 [connection signal="pressed" from="Button6" to="." method="_on_button_6_pressed"]
 [connection signal="pressed" from="ContractDesktopButton" to="." method="_on_contract_desktop_button_pressed"]
 [connection signal="pressed" from="ZipDesktopButton" to="." method="_on_zip_desktop_button_pressed"]
+[connection signal="pressed" from="credits" to="." method="_on_credits_pressed"]
+[connection signal="pressed" from="TaskFinished/Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="TaskFinished/Button2" to="." method="_on_button_2_pressed"]

@@ -409,6 +409,15 @@ shape = SubResource("RectangleShape2D_cxub5")
 [node name="Timer" type="Timer" parent="MailProjectile" unique_id=782552209]
 wait_time = 0.5
 
+[node name="TitleLabel" type="Label" parent="." unique_id=741119661]
+offset_left = 14.444443
+offset_top = 8.888889
+offset_right = 378.88892
+offset_bottom = 57.777782
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "Task1"
+
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]
 [connection signal="pressed" from="window/fullWind" to="." method="_on_full_wind_pressed"]

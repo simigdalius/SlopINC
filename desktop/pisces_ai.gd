@@ -113,18 +113,15 @@ func start_typing_effect() -> void:
 func use_ai_for_task(task_id: int) -> void:
 	GameManager.used_ai_today = true
 	
-	# Αποθηκεύουμε στη μνήμη του GameManager ποιο(α) task(s) ολοκληρώθηκαν!
+	# Καλούμε τη complete_task() ώστε να εκπέμπεται το signal task_completed!
 	if task_id == -1:
 		for id in [1, 2, 3, 4]:
-			if id not in GameManager.completed_tasks_today:
-				GameManager.completed_tasks_today.append(id)
+			GameManager.complete_task(id)
 		prompt_label.text = "DONE. All tasks have been automatically completed and submitted to Slop Corp. Enjoy your effortless productivity!"
 	else:
-		if task_id not in GameManager.completed_tasks_today:
-			GameManager.completed_tasks_today.append(task_id)
+		GameManager.complete_task(task_id)
 		prompt_label.text = "DONE. Task " + str(task_id) + " has been automatically completed for you. Why think when I can do it?"
 	
 	ai_completed_task.emit(task_id)
 	
-	# Ανανεώνουμε αμέσως τα κουμπιά (π.χ. αν πάτησε ALL Tasks, να γίνουν ΟΛΑ DONE!)
 	create_ai_buttons()

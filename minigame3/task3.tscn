@@ -1,6 +1,6 @@
 [gd_scene format=3 uid="uid://bd321ygar0q2h"]
 
-[ext_resource type="Script" uid="uid://dc411su8gycga" path="res://minigame1/minigame_1.gd" id="1_42ec6"]
+[ext_resource type="Script" uid="uid://20w28sbr1caw" path="res://minigame3/task_3.gd" id="1_42ec6"]
 [ext_resource type="Texture2D" uid="uid://dy0o8iao46ukr" path="res://assets/2026-12-15-130601-Drawing 47.png" id="2_8xas0"]
 [ext_resource type="Texture2D" uid="uid://c3mt357s14bqf" path="res://assets/2026-12-15-130841-Drawing 47 (5).png" id="3_fx7a0"]
 [ext_resource type="Texture2D" uid="uid://dohnfv73h7y5b" path="res://assets/2026-12-15-130824-Drawing 47 (7).png" id="4_sm4t0"]
@@ -9,20 +9,23 @@
 [ext_resource type="Texture2D" uid="uid://bm304mgoxwjwa" path="res://assets/2026-12-15-130835-Drawing 47 (4).png" id="7_tu86r"]
 [ext_resource type="Texture2D" uid="uid://82t815onrrwe" path="res://assets/2026-12-15-130820-Drawing 47 (8).png" id="8_5sbfo"]
 [ext_resource type="Texture2D" uid="uid://cv2py2s55mea1" path="res://assets/2026-12-15-130607-Drawing 47 (2).png" id="9_8vcgm"]
+[ext_resource type="Texture2D" uid="uid://j0b6ywya3e8t" path="res://assets/2026-12-18-020116-Drawing 46 (9).png" id="9_sm4t0"]
+[ext_resource type="Texture2D" uid="uid://dickfnrnyqfdl" path="res://assets/2026-12-18-020203-Drawing 46 (10).png" id="10_3fbtq"]
 [ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="10_jhumd"]
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="11_enctv"]
+[ext_resource type="Texture2D" uid="uid://c6grutljoclni" path="res://assets/2026-12-18-020109-Drawing 46 (8).png" id="11_olymt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsoc5"]
 size = Vector2(27.777779, 588.8889)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_xjot4"]
-bg_color = Color(0, 0.09803922, 0.19215687, 1)
+bg_color = Color(0.42745098, 0, 0.08235294, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_6xvnd"]
-bg_color = Color(0.16544238, 0.18961674, 0.37180874, 1)
+bg_color = Color(0.43446591, 0.15241247, 0.13804153, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_yeo7a"]
-bg_color = Color(0, 0.05014216, 0.11480362, 1)
+bg_color = Color(0.2582504, 0.031812284, 3.6098065e-08, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy7pi"]
 texture = ExtResource("2_8xas0")
@@ -53,6 +56,23 @@ texture = ExtResource("7_tu86r")
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
 texture = ExtResource("8_5sbfo")
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_kyx2x"]
+texture = ExtResource("9_sm4t0")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tu86r"]
+size = Vector2(122.22223, 92.22221)
+
+[sub_resource type="StyleBoxTexture" id="StyleBoxTexture_141oi"]
+texture = ExtResource("11_olymt")
+
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_sm4t0"]
+bg_color = Color(0.80784315, 0.32941177, 0.21960784, 1)
+border_width_left = 3
+border_width_top = 3
+border_width_right = 3
+border_width_bottom = 3
+border_color = Color(0.25951704, 0.057388812, 0.02520244, 1)
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_prsd6"]
 bg_color = Color(0.5049766, 0.58808434, 0.84750587, 1)
@@ -145,13 +165,225 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_aemg4")
 theme_override_styles/hover = SubResource("StyleBoxTexture_eomm7")
 metadata/_edit_use_anchors_ = true
 
+[node name="TitleLabel" type="Label" parent="." unique_id=1130557447]
+offset_left = 14.444443
+offset_top = 8.888889
+offset_right = 378.88892
+offset_bottom = 57.777782
+theme_override_constants/outline_size = 3
+theme_override_font_sizes/font_size = 32
+text = "Task3"
+
+[node name="Node2D2" type="Node2D" parent="." unique_id=1433959674]
+position = Vector2(2.2222223, 31.111113)
+
+[node name="Panel" type="Panel" parent="Node2D2" unique_id=329262818]
+offset_left = 133.33334
+offset_top = 125.555565
+offset_right = 353.33334
+offset_bottom = 276.6667
+theme_override_styles/panel = SubResource("StyleBoxTexture_kyx2x")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel2" type="Panel" parent="Node2D2" unique_id=2019642039]
+offset_left = 133.33334
+offset_top = 347.77777
+offset_right = 353.3333
+offset_bottom = 498.8889
+theme_override_styles/panel = SubResource("StyleBoxTexture_kyx2x")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel3" type="Panel" parent="Node2D2" unique_id=656410910]
+offset_left = 408.88892
+offset_top = 125.55556
+offset_right = 628.8889
+offset_bottom = 276.6667
+theme_override_styles/panel = SubResource("StyleBoxTexture_kyx2x")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel4" type="Panel" parent="Node2D2" unique_id=517285584]
+offset_left = 408.88892
+offset_top = 347.77777
+offset_right = 628.8889
+offset_bottom = 498.8889
+theme_override_styles/panel = SubResource("StyleBoxTexture_kyx2x")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel5" type="Panel" parent="Node2D2" unique_id=923346180]
+offset_left = 675.55554
+offset_top = 125.55556
+offset_right = 895.55554
+offset_bottom = 276.6667
+theme_override_styles/panel = SubResource("StyleBoxTexture_kyx2x")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel6" type="Panel" parent="Node2D2" unique_id=1012468503]
+offset_left = 675.55554
+offset_top = 347.77777
+offset_right = 895.55554
+offset_bottom = 498.8889
+theme_override_styles/panel = SubResource("StyleBoxTexture_kyx2x")
+metadata/_edit_use_anchors_ = true
+
+[node name="CorruptedFiles" type="Node2D" parent="." unique_id=202608511]
+position = Vector2(2.2222223, 31.111113)
+
+[node name="CorruptedFiles" type="CharacterBody2D" parent="CorruptedFiles" unique_id=849874790]
+position = Vector2(-4.4444447, 12.222223)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorruptedFiles/CorruptedFiles" unique_id=1615827522]
+position = Vector2(245.5556, 233.8889)
+shape = SubResource("RectangleShape2D_tu86r")
+
+[node name="Sprite2D" type="Sprite2D" parent="CorruptedFiles/CorruptedFiles" unique_id=2109513329]
+position = Vector2(250, 192.22223)
+scale = Vector2(6.5, 5.894)
+texture = ExtResource("10_3fbtq")
+
+[node name="CorruptedFiles2" type="CharacterBody2D" parent="CorruptedFiles" unique_id=880936901]
+position = Vector2(1.1111112, 233.33334)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorruptedFiles/CorruptedFiles2" unique_id=1337595367]
+position = Vector2(245.55559, 236.66667)
+shape = SubResource("RectangleShape2D_tu86r")
+
+[node name="Sprite2D" type="Sprite2D" parent="CorruptedFiles/CorruptedFiles2" unique_id=1175864312]
+position = Vector2(250, 192.22223)
+scale = Vector2(6.5, 5.894)
+texture = ExtResource("10_3fbtq")
+
+[node name="CorruptedFiles3" type="CharacterBody2D" parent="CorruptedFiles" unique_id=262264857]
+position = Vector2(275.55554, 11.111111)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorruptedFiles/CorruptedFiles3" unique_id=2036636619]
+position = Vector2(245.5556, 233.8889)
+shape = SubResource("RectangleShape2D_tu86r")
+
+[node name="Sprite2D" type="Sprite2D" parent="CorruptedFiles/CorruptedFiles3" unique_id=1236838383]
+position = Vector2(250, 192.22223)
+scale = Vector2(6.5, 5.894)
+texture = ExtResource("10_3fbtq")
+
+[node name="CorruptedFiles4" type="CharacterBody2D" parent="CorruptedFiles" unique_id=406531346]
+position = Vector2(281.1111, 232.22223)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorruptedFiles/CorruptedFiles4" unique_id=1582369972]
+position = Vector2(245.55559, 236.66667)
+shape = SubResource("RectangleShape2D_tu86r")
+
+[node name="Sprite2D" type="Sprite2D" parent="CorruptedFiles/CorruptedFiles4" unique_id=1694135497]
+position = Vector2(250, 192.22223)
+scale = Vector2(6.5, 5.894)
+texture = ExtResource("10_3fbtq")
+
+[node name="CorruptedFiles5" type="CharacterBody2D" parent="CorruptedFiles" unique_id=931089058]
+position = Vector2(540, 7.777778)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorruptedFiles/CorruptedFiles5" unique_id=332611149]
+position = Vector2(245.5556, 233.8889)
+shape = SubResource("RectangleShape2D_tu86r")
+
+[node name="Sprite2D" type="Sprite2D" parent="CorruptedFiles/CorruptedFiles5" unique_id=897833941]
+position = Vector2(250, 192.22223)
+scale = Vector2(6.5, 5.894)
+texture = ExtResource("10_3fbtq")
+
+[node name="CorruptedFiles6" type="CharacterBody2D" parent="CorruptedFiles" unique_id=1689454076]
+position = Vector2(545.5556, 228.8889)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="CorruptedFiles/CorruptedFiles6" unique_id=203630180]
+position = Vector2(245.55559, 236.66667)
+shape = SubResource("RectangleShape2D_tu86r")
+
+[node name="Sprite2D" type="Sprite2D" parent="CorruptedFiles/CorruptedFiles6" unique_id=773463772]
+position = Vector2(250, 192.22223)
+scale = Vector2(6.5, 5.894)
+texture = ExtResource("10_3fbtq")
+
+[node name="Node2D" type="Node2D" parent="." unique_id=830334109]
+position = Vector2(2.2222223, 31.111113)
+
+[node name="Panel" type="Panel" parent="Node2D" unique_id=267973699]
+offset_left = 133.33334
+offset_top = 115.55556
+offset_right = 353.33337
+offset_bottom = 288.88892
+theme_override_styles/panel = SubResource("StyleBoxTexture_141oi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel2" type="Panel" parent="Node2D" unique_id=205151370]
+offset_left = 133.33334
+offset_top = 337.7778
+offset_right = 353.33337
+offset_bottom = 511.11115
+theme_override_styles/panel = SubResource("StyleBoxTexture_141oi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel3" type="Panel" parent="Node2D" unique_id=1278666581]
+offset_left = 675.55554
+offset_top = 115.55556
+offset_right = 895.55554
+offset_bottom = 288.88892
+theme_override_styles/panel = SubResource("StyleBoxTexture_141oi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel4" type="Panel" parent="Node2D" unique_id=816998449]
+offset_left = 675.55554
+offset_top = 337.7778
+offset_right = 895.55554
+offset_bottom = 511.1111
+theme_override_styles/panel = SubResource("StyleBoxTexture_141oi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel5" type="Panel" parent="Node2D" unique_id=564097618]
+offset_left = 408.88892
+offset_top = 115.55556
+offset_right = 628.8889
+offset_bottom = 288.88892
+theme_override_styles/panel = SubResource("StyleBoxTexture_141oi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Panel6" type="Panel" parent="Node2D" unique_id=50385403]
+offset_left = 408.88892
+offset_top = 337.7778
+offset_right = 628.8889
+offset_bottom = 511.1111
+theme_override_styles/panel = SubResource("StyleBoxTexture_141oi")
+metadata/_edit_use_anchors_ = true
+
+[node name="Control" type="Control" parent="." unique_id=1647747178]
+layout_mode = 3
+anchors_preset = 0
+offset_left = -26.666668
+offset_right = 13.333332
+offset_bottom = 40.0
+
+[node name="Panel" type="Panel" parent="Control" unique_id=1017472892]
+layout_mode = 0
+offset_left = 270.00003
+offset_top = 72.22223
+offset_right = 808.8889
+offset_bottom = 128.88889
+theme_override_styles/panel = SubResource("StyleBoxFlat_sm4t0")
+
+[node name="Label" type="Label" parent="Control/Panel" unique_id=1548805234]
+layout_mode = 0
+offset_left = 5.555542
+offset_right = 538.8889
+offset_bottom = 54.444435
+theme_override_colors/font_color = Color(0, 0, 0, 1)
+theme_override_font_sizes/font_size = 30
+text = "Corrupted Files Destroyed 0/10"
+horizontal_alignment = 1
+vertical_alignment = 1
+
 [node name="EndOfDayPopup" type="Control" parent="." unique_id=991877922]
 layout_mode = 3
 anchors_preset = 0
-offset_left = 392.0
-offset_top = 232.0
-offset_right = 694.0
-offset_bottom = 429.0
+offset_left = 358.88895
+offset_top = 222.22223
+offset_right = 660.8889
+offset_bottom = 419.22223
 
 [node name="Panel2" type="Panel" parent="EndOfDayPopup" unique_id=604236181]
 layout_mode = 0
@@ -174,9 +406,8 @@ offset_top = 28.0
 offset_right = 281.0
 offset_bottom = 112.0
 theme_override_colors/font_color = Color(0, 0, 0, 1)
-text = "find the lost 5 files!
-A and D to move
-space to jump"
+text = "Destroy 10 corrupted files!
+hover and L.click"
 horizontal_alignment = 1
 
 [node name="Button" type="Button" parent="EndOfDayPopup" unique_id=2116646840]
