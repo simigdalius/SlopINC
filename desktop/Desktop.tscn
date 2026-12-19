@@ -441,10 +441,10 @@ offset_bottom = 648.0
 
 [node name="ContractDesktopButton" type="Button" parent="." unique_id=1543915373]
 layout_mode = 0
-offset_left = 376.0
-offset_top = 16.0
-offset_right = 512.0
-offset_bottom = 144.0
+offset_left = 362.0
+offset_top = 153.0
+offset_right = 498.0
+offset_bottom = 281.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_agnlu")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_hqyu8")
 theme_override_styles/hover = SubResource("StyleBoxTexture_fcinx")
@@ -731,7 +731,7 @@ theme_override_fonts/font = ExtResource("4_jxxix")
 theme_override_styles/normal = SubResource("StyleBoxFlat_7rtko")
 theme_override_styles/pressed = SubResource("StyleBoxFlat_xdd2s")
 theme_override_styles/hover = SubResource("StyleBoxFlat_ltsi4")
-text = "My MicroSlop"
+text = " My Computer"
 
 [node name="Panel" type="Panel" parent="Windows_pop" unique_id=1614671678]
 layout_mode = 0
@@ -838,3 +838,4 @@ horizontal_alignment = 1
 [connection signal="pressed" from="Windows_pop/ml" to="." method="_on_ml_pressed"]
 [connection signal="pressed" from="Windows_pop/Button5" to="." method="_on_button_5_pressed"]
 [connection signal="pressed" from="Windows_pop/stng" to="." method="_on_stng_pressed"]
+[connection signal="pressed" from="Windows_pop/Button8" to="." method="_on_button_8_pressed"]

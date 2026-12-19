@@ -151,3 +151,5 @@ text = "DECLINE"
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]
 [connection signal="pressed" from="window/fullWind" to="." method="_on_full_wind_pressed"]
+[connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="pressed" from="Button2" to="." method="_on_button_2_pressed"]

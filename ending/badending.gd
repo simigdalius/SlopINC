@@ -1,4 +1,4 @@
-extends BaseWindow
+extends Node2D
 
 
 # Called when the node enters the scene tree for the first time.
@@ -12,4 +12,5 @@ func _process(delta: float) -> void:
 
 
 func _on_button_pressed() -> void:
+	GameManager.reset_game()
 	get_tree().change_scene_to_file("res://desktop/mainmenu.tscn")

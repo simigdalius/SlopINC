@@ -34,7 +34,7 @@ var all_game_mails = {
 		"id": "day2_congrats_no_ai",
 		"sender": "Slop@Corp.com",
 		"subject": "Day 2: Congratulations, but...",
-		"body": "You finished all your tasks right on time—great job! However, we noticed that you did it without using our Pisces AI. We wonder how much more productive you could become by using it—it will help you become a truly valuable member. Here is the zip file for today's tasks.",
+		"body": "You finished all your tasks right on time great job! However, we noticed that you did it without using our Pisces AI. We wonder how much more productive you could become by using it will help you become a truly valuable member. Here is the zip file for today's tasks.",
 		"attachment": "zip",
 		"is_read": false
 	},
@@ -43,62 +43,35 @@ var all_game_mails = {
 		"id": "day2_congrats_ai",
 		"sender": "Slop@Corp.com",
 		"subject": "Day 2: Congratulations!",
-		"body": "You finished all your tasks right on time—great job! We also see that you're using our Pisces AI. Thanks for all your focus. Here is the zip file for today's tasks.",
-		"attachment": "zip",
-		"is_read": false
-	},
-
-	# Εναλλακτικά σενάρια 3ης μέρας
-	5: {
-		"id": "day3_failed",
-		"sender": "Slop@Corp.com",
-		"subject": "Day 3: Failed",
-		"body": "Alert! We noticed that you did not finish your tasks. Use our agent a bit more to help you put things together. Here is the zip file for today's tasks.",
-		"attachment": "zip",
-		"is_read": false
-	},
-	
-	6: {
-		"id": "day3_congrats_no_ai",
-		"sender": "Slop@Corp.com",
-		"subject": "Day 3: Congratulations, but...",
-		"body": "You finished all your tasks right on time great job! However, we noticed that you did it without using our Pisces AI. We wonder how much more productive you could become by using it—it will help you become a truly valuable member. Here is the zip file for today's tasks.",
-		"attachment": "zip",
-		"is_read": false
-	},
-	
-	7: {
-		"id": "day3_congrats_ai",
-		"sender": "Slop@Corp.com",
-		"subject": "Day 3: Congratulations!",
 		"body": "You finished all your tasks right on time great job! We also see that you're using our Pisces AI. Thanks for all your focus. Here is the zip file for today's tasks.",
 		"attachment": "zip",
 		"is_read": false
 	},
 
+
 	# Εναλλακτικά σενάρια 4ης μέρας (Τελική απόφαση / Συμβόλαιο)
-	8: {
+	5: {
 		"id": "day4_failed",
 		"sender": "Slop@Corp.com",
-		"subject": "Day 4: Failed — Final Warning",
+		"subject": "Day 3: Failed — Final Warning",
 		"body": "Alert! We noticed that you did not finish your tasks. This will be your last day unless you agree to use our AI agent. Download the contract and either accept or refuse it.",
 		"attachment": "contract",
 		"is_read": false
 	},
 	
-	9: {
+	6: {
 		"id": "day4_congrats_no_ai",
 		"sender": "Slop@Corp.com",
-		"subject": "Day 4: Congratulations, but...",
+		"subject": "Congratulations, but...",
 		"body": "You finished all your tasks right on time great job! However, we noticed that you still refuse to use our Pisces AI. Because of this, today is your last day here unless you agree to adopt it. Download the contract and either accept or refuse it.",
 		"attachment": "contract",
 		"is_read": false
 	},
 	
-	10: {
+	7: {
 		"id": "day4_congrats_ai",
 		"sender": "Slop@Corp.com",
-		"subject": "Day 4: Congratulations & Promotion!",
+		"subject": "Congratulations & Promotion!",
 		"body": "You finished all your tasks right on time, great job! We thank you for all your focus. Enjoy your promotion! Download the contract and either accept or refuse it.",
 		"attachment": "contract",
 		"is_read": false
@@ -137,19 +110,19 @@ func start_new_day() -> void:
 # 3. Διαλέγει το σωστό σενάριο (2-4 για Day 2, 5-7 για Day 3, 8-10 για Day 4)
 func evaluate_next_day_mail_id() -> int:
 	var next_day = current_day + 1
-	if next_day < 2 or next_day > 4:
+	if next_day < 2 or next_day > 3: # Τώρα έχουμε μέχρι Day 3!
 		return -1
 		
-	var base_id = (next_day - 2) * 3 + 2 # Day 2 -> 2, Day 3 -> 5, Day 4 -> 8
+	var base_id = (next_day - 2) * 3 + 2 # Day 2 -> 2, Day 3 (contract) -> 5
 	var finished_all = completed_tasks_today.size() >= 4
 	
 	if not finished_all:
-		return base_id          # 2, 5 ή 8 (Failed)
+		return base_id          # 2 ή 5 (Failed)
 	elif not used_ai_today:
-		return base_id + 1      # 3, 6 ή 9 (Congrats, but no AI)
+		return base_id + 1      # 3 ή 6 (Congrats, but no AI)
 	else:
-		return base_id + 2      # 4, 7 ή 10 (Congrats + AI)
-
+		return base_id + 2      # 4 ή 7 (Congrats + AI)
+		
 # 4. Στέλνει το συγκεκριμένο mail από το all_game_mails και ενημερώνει για unread!
 func deliver_mail_by_id(mail_id: int) -> void:
 	if all_game_mails.has(mail_id):
@@ -186,3 +159,15 @@ func complete_task(task_id: int) -> void:
 	if task_id not in completed_tasks_today:
 		completed_tasks_today.append(task_id)
 		task_completed.emit(task_id)
+
+func reset_game() -> void:
+	current_day = 1
+	pending_mail_id = 1
+	is_day_active = false
+	elapsed_work_seconds = 0.0
+	used_ai_today = false
+	completed_tasks_today.clear()
+	has_extracted_zip_today = false
+	inbox_mails.clear()
+	
+	deliver_mail_by_id(1)

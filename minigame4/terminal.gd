@@ -17,7 +17,7 @@ var virtual_fs = {
 	"C:\\Users\\Jammer\\Desktop\\information": ["HelpTask1_2_3.txt", "HelpTask4.txt", "Info"]
 }
 
-# --- ΜΕΤΑΒΛΗΤΕΣ ΓΙΑ ΤΟ ASCII SNAKE ---
+
 var is_playing_snake: bool = false
 var waiting_to_start_snake: bool = false
 var snake_timer: Timer
@@ -55,9 +55,9 @@ func _ready() -> void:
 	
 	scroll_container.gui_input.connect(_on_terminal_clicked)
 	output_label.gui_input.connect(_on_terminal_clicked)
-# ==========================================
-# ΕΛΕΓΧΟΣ ΠΛΗΚΤΡΩΝ (SPACE / W, A, S, D & ESC)
-# ==========================================
+
+
+
 func _input(event: InputEvent) -> void:
 	if not is_playing_snake:
 		return
@@ -111,9 +111,11 @@ func _input(event: InputEvent) -> void:
 func _on_terminal_clicked(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed and not is_playing_snake:
 		command_input.grab_focus()
-# ==========================================
+
+
+
+
 # ΕΚΚΙΝΗΣΗ & ΑΠΕΙΚΟΝΙΣΗ ASCII SNAKE
-# ==========================================
 func start_snake_game(endless: bool = false) -> void:
 	is_playing_snake = true
 	waiting_to_start_snake = true
@@ -164,11 +166,9 @@ func end_snake_game(won: bool, message: String) -> void:
 	output_label.text += "\n\n" + message + "\n"
 	
 	if won:
-		if 4 not in GameManager.completed_tasks_today:
-			GameManager.completed_tasks_today.append(4)
+		GameManager.complete_task(4) # Εκπέμπει και το signal task_completed!
 		task_4_completed.emit()
 		output_label.text += "[UNLOCKED] Endless Mode! Type 'python TASK4.py --endless' to play past 10 points!\n"
-		
 	is_endless_mode = false
 	input_row.show()
 	command_input.grab_focus()
@@ -192,7 +192,7 @@ func _on_command_submitted(raw_cmd: String) -> void:
 		
 	var cmd = raw_cmd.strip_edges()
 	command_input.clear()
-	command_input.grab_focus() # 3. Κρατάει τον κέρσορα ενεργό μετά το Enter!
+	command_input.grab_focus() 
 	print_line(current_path + ">" + cmd)
 	
 	if cmd == "":
@@ -205,7 +205,8 @@ func _on_command_submitted(raw_cmd: String) -> void:
   cd <path>        - Change directory (e.g. cd C:\\Users\\Jammer\\Desktop\\tasks)
   dir              - List folders and files in current directory
   python nameOfFile.py   - Execute Python script in current directory
-  cls              - Clear terminal screen""")
+  cls              - Clear terminal screen
+sudo <nameOfApp>   - Use this when you can't get access in an apk""")
 	elif lower_cmd == "cls":
 		output_label.text = ""
 	elif lower_cmd == "dir":
@@ -223,6 +224,8 @@ func _on_command_submitted(raw_cmd: String) -> void:
 			print_line("No file or directory")
 		else:
 			print_line("Access Denied: Complete the 10-point benchmark first!")
+	elif lower_cmd == "sudo my computer":
+		get_tree().change_scene_to_file("res://secretLevel/SecretEnding.tscn")
 	else:
 		print_line("No file or directory")
 

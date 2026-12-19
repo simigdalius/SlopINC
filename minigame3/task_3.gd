@@ -18,6 +18,7 @@ var active_files: Dictionary = {} # Κρατάει ποια είναι ήδη "�
 var spawn_timer: Timer
 
 func _ready() -> void:
+	super._ready()
 	update_label()
 	
 	# 1. Μαζεύουμε αυτόματα και τα 6 corrupted files

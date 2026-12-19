@@ -293,7 +293,7 @@ shape = SubResource("RectangleShape2D_lkrgc")
 [node name="enemy" type="CharacterBody2D" parent="." unique_id=2012102771 groups=["enemies"]]
 position = Vector2(156.66667, 341.11115)
 script = ExtResource("16_6anxg")
-speed = 130.0
+speed = 190.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy" unique_id=694440369]
 position = Vector2(-108.333336, -42.77778)
@@ -306,12 +306,13 @@ sprite_frames = SubResource("SpriteFrames_1gsii")
 autoplay = "default"
 
 [node name="Timer" type="Timer" parent="enemy" unique_id=173604947]
-wait_time = 6.5
+wait_time = 4.5
 
 [node name="enemy2" type="CharacterBody2D" parent="." unique_id=47777491 groups=["enemies"]]
 position = Vector2(128.8889, 221.11113)
 scale = Vector2(0.8, 0.8)
 script = ExtResource("16_6anxg")
+speed = 170.0
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="enemy2" unique_id=907003681]
 position = Vector2(-108.333336, -42.77778)
@@ -324,7 +325,7 @@ sprite_frames = SubResource("SpriteFrames_1gsii")
 autoplay = "default"
 
 [node name="Timer" type="Timer" parent="enemy2" unique_id=1164661814]
-wait_time = 7.0
+wait_time = 5.0
 
 [node name="EndOfDayPopup" type="Control" parent="." unique_id=991877922]
 layout_mode = 3
@@ -384,15 +385,15 @@ offset_bottom = 40.0
 
 [node name="Panel" type="Panel" parent="Control" unique_id=770534319]
 layout_mode = 0
-offset_left = 367.7778
+offset_left = 352.22223
 offset_top = 72.22223
-offset_right = 701.11115
+offset_right = 710.0001
 offset_bottom = 128.88889
 theme_override_styles/panel = SubResource("StyleBoxFlat_6anxg")
 
 [node name="Label" type="Label" parent="Control/Panel" unique_id=1938053665]
 layout_mode = 0
-offset_right = 331.1111
+offset_right = 345.5556
 offset_bottom = 54.444435
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("20_lkrgc")

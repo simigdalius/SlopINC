@@ -23,6 +23,7 @@ var shake_decay: float = 18.0
 var original_pos: Vector2
 
 func _ready() -> void:
+	super._ready()
 	original_pos = position
 	
 	# 1. Αποθηκεύουμε τις αρχικές θέσεις τους (πάνω και κάτω)

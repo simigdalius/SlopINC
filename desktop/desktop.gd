@@ -72,9 +72,8 @@ func _ready() -> void:
 func _on_taskbar_btn_1_pressed() -> void:
 	toggle_from_taskbar(active_window_3)
 
-# ==========================================
+
 # ΕΦΑΡΜΟΓΗ 2 (Φάκελος Information - Button 6)
-# ==========================================
 func _on_button_6_pressed() -> void:
 	var was_closed = not is_instance_valid(active_window_2)
 	active_window_2 = open_or_restore(WINDOW_2_SCENE, active_window_2, taskbar_btn_2)
@@ -85,16 +84,12 @@ func _on_button_6_pressed() -> void:
 func _on_taskbar_btn_2_pressed() -> void:
 	toggle_from_taskbar(active_window_2)
 
-# ==========================================
 # ΕΦΑΡΜΟΓΗ 3 (Pop-up κειμένου - HelpTextGenerator)
-# ==========================================
 func open_text_file(file_title: String, file_text: String) -> void:
 	active_text_window = open_or_restore(TEXT_GENERATOR_SCENE, active_text_window, null)
 	active_text_window.set_content(file_title, file_text)
 
-# ==========================================
 # ΕΦΑΡΜΟΓΗ 4 (Mail App)
-# ==========================================
 func _on_mail_pressed() -> void:
 	active_window_3 = open_or_restore(WINDOW_3_SCENE, active_window_3, null)
 
@@ -113,9 +108,8 @@ func _on_attachment_downloaded(file_type: String) -> void:
 	elif file_type == "contract":
 		contract_desktop_btn.show()
 
-# ==========================================
+
 # ΚΟΙΝΕΣ ΣΥΝΑΡΤΗΣΕΙΣ ΔΙΑΧΕΙΡΙΣΗΣ ΠΑΡΑΘΥΡΩΝ
-# ==========================================
 func open_or_restore(scene: PackedScene, current_win, task_btn = null) -> Node2D:
 	if not is_instance_valid(current_win):
 		var new_win = scene.instantiate()
@@ -140,9 +134,8 @@ func toggle_from_taskbar(current_win) -> void:
 			current_win.restore_window()
 			move_child(current_win, -1)
 
-# ==========================================
+
 # ΑΡΙΣΤΕΡΟ & ΔΕΞΙ ΚΛΙΚ ΣΤΟ ZIP
-# ==========================================
 func _on_zip_button_gui_input(event: InputEvent) -> void:
 	if event is InputEventMouseButton and event.pressed:
 		if event.button_index == MOUSE_BUTTON_LEFT:
@@ -186,10 +179,11 @@ func set_button_background_image(btn: Control, image_path: String) -> void:
 		btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
 
 func _on_zip_context_menu_selected(id: int) -> void:
-	if id == 0: # Extract Here
+	if id == 0: 
 		is_zip_extracted = true
 		GameManager.has_extracted_zip_today = true 
 		set_button_background_image(zip_desktop_btn, "res://assets/2026-12-15-160721-Drawing 46 (3).png")
+		
 func show_extract_warning() -> void:
 	var dialog = AcceptDialog.new()
 	dialog.title = "Archive Error"
@@ -246,16 +240,14 @@ func show_extract_warning() -> void:
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
 
-# ==========================================
-# CONTRACT (4η ΜΕΡΑ)
-# ==========================================
+
+# CONTRACT
 func _on_contract_desktop_button_pressed() -> void:
 	active_contract_window = open_or_restore(CONTRACT_WINDOW_SCENE, active_contract_window, null)
 
 
-# ==========================================
-# ΝΕΕΣ ΕΦΑΡΜΟΓΕΣ (Settings, Terminal, Pisces AI)
-# ==========================================
+
+# (Settings, Terminal, Pisces AI)
 func _on_settings_pressed() -> void:
 	active_settings_window = open_or_restore(Settings, active_settings_window, null)
 
@@ -272,7 +264,6 @@ func _process(delta: float) -> void:
 	GameManager.elapsed_work_seconds += delta
 	clock_label.text = GameManager.get_formatted_clock()
 	
-	# Μόλις περάσουν 8 λεπτά (480 δευτερόλεπτα -> 17:00)
 	if GameManager.elapsed_work_seconds >= GameManager.WORK_DAY_DURATION:
 		trigger_end_of_work_day()
 
@@ -280,21 +271,28 @@ func trigger_end_of_work_day() -> void:
 	GameManager.is_day_active = false
 	clock_label.text = "17:00"
 	end_of_day_popup.show()
-	end_of_day_popup.move_to_front() # Το φέρνει πάνω από όλα τα ανοιχτά παράθυρα!
+	end_of_day_popup.move_to_front() 
 
 func _on_next_day_pressed() -> void:
-	GameManager.advance_to_next_day() # Ανεβάζει το current_day (1 -> 2) και μηδενίζει τα tasks
-	get_tree().change_scene_to_file("res://desktop/mainmenu.tscn") # Βάλε το path του MainMenu.tscn
+	GameManager.advance_to_next_day() 
+	get_tree().change_scene_to_file("res://desktop/mainmenu.tscn") 
 
 
 func _on_credits_pressed() -> void:
 	active_credits_window = open_or_restore(CREDITS, active_credits_window, null)
 
 func _on_task_completed(_task_id: int) -> void:
-	# Ελέγχει αν τελείωσαν ΟΛΑ τα tasks και δεν έχει εμφανιστεί ήδη το pop-up σήμερα
 	if GameManager.completed_tasks_today.size() >= TOTAL_TASKS and not early_popup_shown:
 		early_popup_shown = true
-		early_finish_popup.show()
+		
+		if GameManager.current_day == 2:
+			
+			var contract_mail_id: int = GameManager.evaluate_next_day_mail_id()
+			GameManager.deliver_mail_by_id(contract_mail_id)
+		else:
+			
+			early_finish_popup.show()
+			early_finish_popup.move_to_front()
 
 
 func _on_button_pressed() -> void:
@@ -302,9 +300,8 @@ func _on_button_pressed() -> void:
 
 func _on_button_2_pressed() -> void:
 	early_finish_popup.hide()
-	early_popup_shown = false # Reset για την επόμενη μέρα!
+	early_popup_shown = false 
 	GameManager.advance_to_next_day()
-	# Κάλεσε και το scene change / main menu που έχεις στο κανονικό EndOfDayPopup!
 	get_tree().change_scene_to_file("res://desktop/mainmenu.tscn") # <-- βάλε το σωστό path αν χρειάζεται
 
 
@@ -344,3 +341,61 @@ func _on_button_5_pressed() -> void:
 
 func _on_stng_pressed() -> void:
 	active_settings_window = open_or_restore(Settings, active_settings_window, null)
+
+
+func _on_button_8_pressed() -> void:
+	var dialog = AcceptDialog.new()
+	dialog.title = "Access Denied"
+	dialog.dialog_text = "Access Denied."
+	
+	# 1. Φόντο παραθύρου (#524DA9) & Crisp γωνίες (0px)
+	var panel_style = StyleBoxFlat.new()
+	panel_style.bg_color = Color("#524DA9")
+	panel_style.border_color = Color("#8F8FEF")
+	panel_style.set_border_width_all(3)
+	panel_style.set_corner_radius_all(0)
+	panel_style.content_margin_left = 20
+	panel_style.content_margin_right = 20
+	panel_style.content_margin_top = 15
+	panel_style.content_margin_bottom = 15
+	dialog.add_theme_stylebox_override("panel", panel_style)
+	
+	# 2. Στυλ κειμένου (Άσπρο με μαύρο #000000 outline)
+	var label = dialog.get_label()
+	label.add_theme_font_size_override("font_size", 18)
+	label.add_theme_color_override("font_color", Color.WHITE)
+	label.add_theme_color_override("font_outline_color", Color("#000000"))
+	label.add_theme_constant_override("outline_size", 4)
+	
+	# 3. Στυλ κουμπιού "OK"
+	var ok_btn = dialog.get_ok_button()
+	ok_btn.text = "OK"
+	ok_btn.add_theme_font_size_override("font_size", 16)
+	ok_btn.add_theme_color_override("font_color", Color.WHITE)
+	ok_btn.add_theme_color_override("font_outline_color", Color("#000000"))
+	ok_btn.add_theme_constant_override("outline_size", 3)
+	ok_btn.mouse_default_cursor_shape = Control.CURSOR_POINTING_HAND
+	
+	var btn_normal = StyleBoxFlat.new()
+	btn_normal.bg_color = Color("#8F8FEF")
+	btn_normal.border_color = Color("#000000")
+	btn_normal.set_border_width_all(2)
+	btn_normal.set_corner_radius_all(0)
+	btn_normal.content_margin_left = 18
+	btn_normal.content_margin_right = 18
+	btn_normal.content_margin_top = 6
+	btn_normal.content_margin_bottom = 6
+	
+	var btn_hover = btn_normal.duplicate()
+	btn_hover.bg_color = Color("#524DA9")
+	btn_hover.border_color = Color("#8F8FEF")
+	
+	ok_btn.add_theme_stylebox_override("normal", btn_normal)
+	ok_btn.add_theme_stylebox_override("hover", btn_hover)
+	ok_btn.add_theme_stylebox_override("pressed", btn_hover)
+	ok_btn.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	
+	add_child(dialog)
+	dialog.popup_centered()
+	dialog.confirmed.connect(dialog.queue_free)
+	dialog.canceled.connect(dialog.queue_free)

@@ -15,6 +15,7 @@ const FILES_GOAL: int = 5
 ]
 
 func _ready() -> void:
+	super._ready()
 	update_collected_label()
 	
 	# Συνδέουμε αυτόματα τα 3 disappearing areas!
