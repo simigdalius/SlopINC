@@ -15,6 +15,7 @@
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="11_enctv"]
 [ext_resource type="Texture2D" uid="uid://c6grutljoclni" path="res://assets/2026-12-18-020109-Drawing 46 (8).png" id="11_olymt"]
 [ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="15_3fbtq"]
+[ext_resource type="AudioStream" uid="uid://du4f50d6adkh7" path="res://musicAndSFX/PUNCH_SQUELCH_HEAVY_01.wav" id="16_olymt"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsoc5"]
 size = Vector2(27.777779, 588.8889)
@@ -367,7 +368,7 @@ offset_bottom = 54.444435
 theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("15_3fbtq")
 theme_override_font_sizes/font_size = 30
-text = "Corrupted Files Destroyed 0/10"
+text = "Corrupted Files Destroyed 0/20"
 horizontal_alignment = 1
 vertical_alignment = 1
 
@@ -429,6 +430,10 @@ theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("15_3fbtq")
 theme_override_font_sizes/font_size = 36
 text = "Task3"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=1801206926]
+stream = ExtResource("16_olymt")
+bus = &"SFX"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

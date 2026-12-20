@@ -33,7 +33,7 @@ func _physics_process(delta: float) -> void:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
 
 	if Input.is_action_just_pressed("space") and not is_throwing:
-		print("SPACE PRESSED!")
+		$"../AudioStreamPlayer".play()
 		throw_hand()
 
 	move_and_slide()

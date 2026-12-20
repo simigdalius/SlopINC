@@ -17,6 +17,7 @@
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="11_6tdkp"]
 [ext_resource type="Script" uid="uid://cba45p48h0vse" path="res://minigame2/character_body_2d.gd" id="12_4k58j"]
 [ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="16_1ijbb"]
+[ext_resource type="AudioStream" uid="uid://1qd8411aynb5" path="res://musicAndSFX/Arcane Beacon.wav" id="18_qfgbr"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_qsoc5"]
 size = Vector2(27.777779, 588.8889)
@@ -627,6 +628,10 @@ theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("16_1ijbb")
 theme_override_font_sizes/font_size = 36
 text = "Task2"
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2125429938]
+stream = ExtResource("18_qfgbr")
+bus = &"SFX"
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

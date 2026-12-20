@@ -206,7 +206,7 @@ func _on_command_submitted(raw_cmd: String) -> void:
   dir              - List folders and files in current directory
   python nameOfFile.py   - Execute Python script in current directory
   cls              - Clear terminal screen
-sudo <nameOfApp>   - Use this when you can't get access in an apk""")
+sudo <nameOfApp>   - use this when you can't access an app/file""")
 	elif lower_cmd == "cls":
 		output_label.text = ""
 	elif lower_cmd == "dir":

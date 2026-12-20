@@ -16,6 +16,9 @@
 [ext_resource type="Texture2D" uid="uid://cv2py2s55mea1" path="res://assets/2026-12-15-130607-Drawing 47 (2).png" id="13_jxxix"]
 [ext_resource type="Texture2D" uid="uid://bn7rhf133m3hy" path="res://assets/2026-12-17-171412-Drawing 46 (3).png" id="14_s7bou"]
 [ext_resource type="Texture2D" uid="uid://lqignknrmowh" path="res://assets/2026-12-15-160224-Drawing 46 (3).png" id="16_anydr"]
+[ext_resource type="AudioStream" uid="uid://cr11t77beb5qs" path="res://musicAndSFX/BUTTON_12.wav" id="17_p37mp"]
+[ext_resource type="Texture2D" uid="uid://cg30fx8imp3ev" path="res://assets/2026-12-20-034945-Drawing 52.png" id="18_4yl6d"]
+[ext_resource type="Texture2D" uid="uid://dciruxilhx5ov" path="res://assets/2026-12-20-034835-Drawing 52.png" id="19_7f4jn"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_82jbt"]
 texture = ExtResource("1_tt0ff")
@@ -292,6 +295,9 @@ texture = ExtResource("16_anydr")
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_e10yu"]
 bg_color = Color(0.20542288, 0.25156814, 0.5219409, 1)
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_y7nht"]
+bg_color = Color(1, 1, 1, 1)
+
 [node name="Control" type="Control" unique_id=591574600]
 layout_mode = 3
 anchors_preset = 15
@@ -315,13 +321,6 @@ offset_bottom = 648.0
 theme_override_styles/normal = SubResource("StyleBoxTexture_3ohm5")
 theme_override_styles/pressed = SubResource("StyleBoxTexture_cy7pi")
 theme_override_styles/hover = SubResource("StyleBoxFlat_uujb8")
-
-[node name="TaskbarButton" type="Button" parent="." unique_id=24749286]
-layout_mode = 0
-offset_left = 83.0
-offset_top = 595.0
-offset_right = 147.0
-offset_bottom = 647.0
 
 [node name="mail" type="Button" parent="." unique_id=1600173918]
 layout_mode = 0
@@ -432,13 +431,6 @@ theme_override_font_sizes/font_size = 20
 text = "Information"
 horizontal_alignment = 1
 
-[node name="TaskbarButton2" type="Button" parent="." unique_id=1342826544]
-layout_mode = 0
-offset_left = 152.0
-offset_top = 595.0
-offset_right = 220.0
-offset_bottom = 648.0
-
 [node name="ContractDesktopButton" type="Button" parent="." unique_id=1543915373]
 layout_mode = 0
 offset_left = 362.0
@@ -482,10 +474,10 @@ horizontal_alignment = 1
 
 [node name="ClockLabel" type="Label" parent="." unique_id=1474375988]
 layout_mode = 0
-offset_left = 862.0
+offset_left = 987.0
 offset_top = 596.0
-offset_right = 1149.0
-offset_bottom = 646.0
+offset_right = 1151.0
+offset_bottom = 651.0
 theme_override_font_sizes/font_size = 40
 horizontal_alignment = 1
 
@@ -820,6 +812,36 @@ theme_override_colors/font_color = Color(0, 0, 0, 1)
 theme_override_fonts/font = ExtResource("4_jxxix")
 text = "Let AI do It, Why bother thinking?"
 horizontal_alignment = 1
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=2034562455]
+stream = ExtResource("17_p37mp")
+bus = &"SFX"
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1480605496]
+position = Vector2(888.00006, 627)
+scale = Vector2(3, 3)
+texture = ExtResource("18_4yl6d")
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=892037374]
+position = Vector2(953, 624)
+scale = Vector2(2.6, 2.6)
+texture = ExtResource("19_7f4jn")
+
+[node name="Panel2" type="Panel" parent="." unique_id=1157827449]
+layout_mode = 0
+offset_left = 919.0
+offset_top = 602.0
+offset_right = 922.0
+offset_bottom = 647.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y7nht")
+
+[node name="Panel3" type="Panel" parent="." unique_id=1470146077]
+layout_mode = 0
+offset_left = 983.0
+offset_top = 601.0
+offset_right = 986.0
+offset_bottom = 646.0
+theme_override_styles/panel = SubResource("StyleBoxFlat_y7nht")
 
 [connection signal="pressed" from="windowsButton" to="." method="_on_windows_button_pressed"]
 [connection signal="pressed" from="mail" to="." method="_on_mail_pressed"]

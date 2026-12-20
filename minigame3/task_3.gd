@@ -8,7 +8,7 @@ extends BaseWindow # ή extends Node2D, ό,τι έχεις ήδη
 @export var max_spawn_delay: float = 1.2
 
 var destroyed_count: int = 0
-const DESTROY_GOAL: int = 10
+const DESTROY_GOAL: int = 20
 
 @onready var files_container: Node2D = $CorruptedFiles
 var files: Array[Node2D] = []
@@ -27,9 +27,7 @@ func _ready() -> void:
 			files.append(child)
 			base_positions[child] = child.position
 			active_files[child] = false
-			child.hide() # Ξεκινάνε κρυμμένα μέσα στα δοχεία
-			
-			# Συνδέουμε το αριστερό κλικ σε κάθε corrupted file!
+			child.hide() 
 			child.input_event.connect(_input.bind(child))
 	
 	# 2. Φτιάχνουμε το spawn timer δυναμικά
@@ -95,7 +93,7 @@ func _input(event: InputEvent) -> void:
 
 func hit_file(file_node: Node2D) -> void:
 	active_files[file_node] = false # Να μην μπορεί να το ξαναπατήσει όσο κατεβαίνει
-	
+	$AudioStreamPlayer.play()
 	destroyed_count += 1
 	update_label()
 	

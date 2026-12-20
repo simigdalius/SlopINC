@@ -18,7 +18,6 @@ func _ready() -> void:
 	super._ready()
 	update_collected_label()
 	
-	# Συνδέουμε αυτόματα τα 3 disappearing areas!
 	for area in disap_areas:
 		if area:
 			area.body_entered.connect(_on_disap_area_entered.bind(area))
@@ -42,6 +41,7 @@ func collect_file(file_node: Node) -> void:
 		return
 		
 	collected_nodes.append(file_node)
+	$AudioStreamPlayer.play()
 	file_node.queue_free()
 	files_collected += 1
 	update_collected_label()

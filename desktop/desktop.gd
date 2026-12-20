@@ -33,8 +33,7 @@ var active_credits_window = null
 # --- NODES ΤΟΥ DESKTOP ---
 @onready var zip_desktop_btn = $ZipDesktopButton
 @onready var contract_desktop_btn = $ContractDesktopButton
-@onready var taskbar_btn_1: Button = $TaskbarButton
-@onready var taskbar_btn_2: Button = $TaskbarButton2
+
 @onready var mail_alarm = $mail/messageAlarm
 @onready var clock_label: Label = $ClockLabel
 @onready var end_of_day_popup: Control = $EndOfDayPopup
@@ -46,9 +45,6 @@ const TOTAL_TASKS: int = 4
 func _ready() -> void:
 	$Windows_pop.hide()
 	windows = false
-	taskbar_btn_1.hide()
-	taskbar_btn_2.hide()
-	
 	zip_desktop_btn.hide()
 	contract_desktop_btn.hide()
 	
@@ -73,13 +69,14 @@ func _on_taskbar_btn_1_pressed() -> void:
 	toggle_from_taskbar(active_window_3)
 
 
-# ΕΦΑΡΜΟΓΗ 2 (Φάκελος Information - Button 6)
 func _on_button_6_pressed() -> void:
 	var was_closed = not is_instance_valid(active_window_2)
-	active_window_2 = open_or_restore(WINDOW_2_SCENE, active_window_2, taskbar_btn_2)
+	active_window_2 = open_or_restore(WINDOW_2_SCENE, active_window_2, null)
 	
-	if was_closed:
-		active_window_2.open_txt_requested.connect(open_text_file)
+	if was_closed and is_instance_valid(active_window_2):
+		if not active_window_2.open_txt_requested.is_connected(open_text_file):
+			active_window_2.open_txt_requested.connect(open_text_file)
+
 
 func _on_taskbar_btn_2_pressed() -> void:
 	toggle_from_taskbar(active_window_2)
@@ -320,8 +317,13 @@ func _on_crd_pressed() -> void:
 
 
 func _on_inf_pressed() -> void:
-	active_window_2 = open_or_restore(WINDOW_2_SCENE, active_window_2, taskbar_btn_2)
+	var was_closed = not is_instance_valid(active_window_2)
+	active_window_2 = open_or_restore(WINDOW_2_SCENE, active_window_2, null)
 	
+	if was_closed and is_instance_valid(active_window_2):
+		if not active_window_2.open_txt_requested.is_connected(open_text_file):
+			active_window_2.open_txt_requested.connect(open_text_file)
+
 
 
 func _on_pai_pressed() -> void:
@@ -399,3 +401,8 @@ func _on_button_8_pressed() -> void:
 	dialog.popup_centered()
 	dialog.confirmed.connect(dialog.queue_free)
 	dialog.canceled.connect(dialog.queue_free)
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT and event.pressed:
+		$AudioStreamPlayer.play()

@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://dbl3i8nhwa218"]
 
 [ext_resource type="Script" uid="uid://ur37uq05gwoq" path="res://ending/badending.gd" id="1_x3nm4"]
+[ext_resource type="AudioStream" uid="uid://cr11t77beb5qs" path="res://musicAndSFX/BUTTON_12.wav" id="5_p8aw0"]
 [ext_resource type="Texture2D" uid="uid://bb2ogfupt4wi0" path="res://assets/2026-12-15-131106-Drawing 47 (9).png" id="9_hqe0u"]
 [ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="9_q6gci"]
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="10_n6fe8"]
@@ -63,5 +64,9 @@ theme_override_font_sizes/font_size = 55
 text = "THANKS FOR PLAYING!"
 horizontal_alignment = 1
 vertical_alignment = 1
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=836627771]
+stream = ExtResource("5_p8aw0")
+bus = &"SFX"
 
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]

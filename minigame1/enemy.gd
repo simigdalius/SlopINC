@@ -33,7 +33,7 @@ func die() -> void:
 	sprite.scale = orig_scale * Vector2(1.25, 0.8)
 	var scale_tween := create_tween()
 	scale_tween.tween_property(sprite, "scale", orig_scale, 0.12).set_trans(Tween.TRANS_BACK).set_ease(Tween.EASE_OUT)
-	
+	$"../AudioStreamPlayer2".play()
 	sprite.play("death")
 	await sprite.animation_finished
 	queue_free()

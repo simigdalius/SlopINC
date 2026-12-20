@@ -44,6 +44,9 @@ texture = ExtResource("8_fhhpw")
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_eomm7"]
 texture = ExtResource("9_i7doj")
 
+[sub_resource type="StyleBoxFlat" id="StyleBoxFlat_mwt7y"]
+bg_color = Color(0.40430394, 0.122534715, 0.3152759, 1)
+
 [node name="Node2D" type="Node2D" unique_id=1873396312 node_paths=PackedStringArray("drag_area")]
 scale = Vector2(0.9, 0.9)
 script = ExtResource("1_q4tag")
@@ -105,6 +108,49 @@ theme_override_constants/outline_size = 3
 theme_override_fonts/font = ExtResource("10_mwt7y")
 theme_override_font_sizes/font_size = 36
 text = "Settings"
+
+[node name="Panel" type="Panel" parent="." unique_id=1458004592]
+offset_left = 143.33334
+offset_top = 91.111115
+offset_right = 901.1111
+offset_bottom = 551.11115
+theme_override_styles/panel = SubResource("StyleBoxFlat_mwt7y")
+
+[node name="Label" type="Label" parent="Panel" unique_id=1590914933]
+layout_mode = 0
+offset_left = -1.1111145
+offset_top = 33.333332
+offset_right = 757.77783
+offset_bottom = 441.0
+theme_override_fonts/font = ExtResource("10_mwt7y")
+theme_override_font_sizes/font_size = 40
+text = "master volume
+
+
+music
+
+
+sfx
+"
+horizontal_alignment = 1
+
+[node name="HSlider" type="HSlider" parent="." unique_id=890013692]
+offset_left = 357.7778
+offset_top = 195.55556
+offset_right = 686.66675
+offset_bottom = 211.55556
+
+[node name="HSlider2" type="HSlider" parent="." unique_id=729968623]
+offset_left = 357.7778
+offset_top = 346.6667
+offset_right = 686.66675
+offset_bottom = 362.6667
+
+[node name="HSlider3" type="HSlider" parent="." unique_id=1199776355]
+offset_left = 357.7778
+offset_top = 488.88892
+offset_right = 686.66675
+offset_bottom = 504.88892
 
 [connection signal="pressed" from="window/HideWindow" to="." method="_on_hide_window_pressed"]
 [connection signal="pressed" from="window/closeWindow" to="." method="_on_close_window_pressed"]

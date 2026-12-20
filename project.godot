@@ -15,9 +15,14 @@ run/main_scene="res://desktop/mainmenu.tscn"
 config/features=PackedStringArray("4.8", "GL Compatibility")
 config/icon="res://icon.svg"
 
+[audio]
+
+buses/default_bus_layout="uid://b5pbugwly0kfy"
+
 [autoload]
 
 GameManager="*uid://cycoofnv8o0fm"
+MusicplayerScene="*uid://5sswu4p5d6q2"
 
 [display]
 

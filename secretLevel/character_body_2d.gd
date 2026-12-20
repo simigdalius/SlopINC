@@ -5,7 +5,7 @@ extends CharacterBody2D
 @export var sprite_angle_offset: float = 0.0 # Δοκίμασε 90.0 ή -90.0 αν το sprite κοιτάει προς τα πάνω/κάτω!
 @export var bob_amplitude: float = 6.0      # Ελαφρύ κούνημα από τον αέρα
 @export var bob_frequency: float = 3.0
-@onready var kite_parts: Array[Sprite2D] = [$Sprite2D, $Sprite2D2, $Sprite2D3]
+@onready var kite_parts: Array[Sprite2D] = [$Sprite2D, $Sprite2D2, $Sprite2D3,$Sprite2D4,$Sprite2D5,$Sprite2D6,$Sprite2D7,$Sprite2D8,$Sprite2D9]
 @export var flutter_amount: float = 0.18 # Πόσο έντονα ανεμίζουν (σε radians)
 @export var flutter_speed: float = 8.0   # Πόσο γρήγορα ανεμίζουν
 

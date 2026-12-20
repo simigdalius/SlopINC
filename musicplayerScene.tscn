@@ -1,0 +1,8 @@
+[gd_scene format=3 uid="uid://5sswu4p5d6q2"]
+
+[ext_resource type="AudioStream" uid="uid://yi6au5r2n3a5" path="res://musicAndSFX/main_game_music.wav" id="1_tr6jp"]
+
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" unique_id=1943306549]
+stream = ExtResource("1_tr6jp")
+autoplay = true
+bus = &"Music"

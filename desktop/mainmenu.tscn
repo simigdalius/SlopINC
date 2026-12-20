@@ -5,6 +5,8 @@
 [ext_resource type="Texture2D" uid="uid://bl4vwch1t3su5" path="res://assets/2026-12-15-155953-Drawing 46 (2).png" id="2_nojmd"]
 [ext_resource type="Texture2D" uid="uid://k1kyhn0r0pmq" path="res://assets/2026-12-15-131113-Drawing 47 (9).png" id="3_nojmd"]
 [ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="3_vep1f"]
+[ext_resource type="AudioStream" uid="uid://bfjrpvwyxj8it" path="res://musicAndSFX/main_menu.wav" id="6_kbksc"]
+[ext_resource type="AudioStream" uid="uid://cr11t77beb5qs" path="res://musicAndSFX/BUTTON_12.wav" id="7_fonb3"]
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_memkf"]
 texture = ExtResource("2_nojmd")
@@ -50,4 +52,12 @@ theme_override_styles/pressed = SubResource("StyleBoxTexture_nojmd")
 theme_override_styles/hover = SubResource("StyleBoxTexture_048aq")
 text = "LOGIN"
 
+[node name="AudioStreamPlayer" type="AudioStreamPlayer" parent="." unique_id=587475834]
+stream = ExtResource("6_kbksc")
+bus = &"Music"
+
+[node name="AudioStreamPlayer2" type="AudioStreamPlayer" parent="." unique_id=190290791]
+stream = ExtResource("7_fonb3")
+
 [connection signal="pressed" from="Button" to="." method="_on_button_pressed"]
+[connection signal="finished" from="AudioStreamPlayer" to="." method="_on_audio_stream_player_finished"]

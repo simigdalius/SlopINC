@@ -11,6 +11,7 @@
 [ext_resource type="FontFile" uid="uid://chpj4pqqx3fb7" path="res://assets/Terminal F4.ttf" id="9_b212r"]
 
 [sub_resource type="StyleBoxFlat" id="StyleBoxFlat_po46v"]
+bg_color = Color(0.30980393, 0.29803923, 0.4509804, 1)
 
 [sub_resource type="StyleBoxTexture" id="StyleBoxTexture_cy7pi"]
 texture = ExtResource("2_b212r")
